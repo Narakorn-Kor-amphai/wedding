@@ -29,14 +29,15 @@ b{font-weight:500}
 .d{display:none}
 
 /* ปก */
-.cover{position:fixed;inset:0;z-index:50;background:#e2e1e2;display:flex;justify-content:center;overflow:hidden;transition:opacity .9s ease .5s,visibility 0s 1.4s}
-.cover-in{position:relative;width:100%;max-width:min(520px,58.5svh);height:100%;overflow:hidden;transition:transform 1.4s cubic-bezier(.5,0,.3,1);transform-origin:50% 84%}
-.cover-in>img{position:absolute;left:0;bottom:0;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:50% 100%}
-.cover-to{position:absolute;top:max(22px,4svh);left:20px;right:20px;text-align:center;font-size:15px;line-height:1.5;color:#4c4846}
-.cover-to b{display:block;font-size:22px;color:#111}
-.env{position:absolute;left:12%;right:12%;bottom:3%;aspect-ratio:900/640}
-.env::after{content:"";position:absolute;left:50.4%;top:56%;width:17%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;animation:ring 2.2s ease-out infinite}
+.cover{position:fixed;inset:0;z-index:50;background:#dcdbdb;overflow:hidden auto;cursor:pointer;transition:opacity .9s ease .5s,visibility 0s 1.4s}
+.cover-in{position:relative;width:100%;max-width:520px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-end;transition:transform 1.4s cubic-bezier(.5,0,.3,1);transform-origin:50% 84%}
+.cover-to{position:absolute;z-index:1;top:10px;left:16px;right:16px;text-align:center;font-size:14px;line-height:1.45;color:#4c4846}
+.cover-to b{font-size:19px;color:#111}
+.cover-to span{display:block}
+.env{position:absolute;left:12%;right:12%;bottom:calc(var(--u)*6.4);aspect-ratio:900/640}
+.env::after{content:"";position:absolute;left:51.2%;top:61%;width:15%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;animation:ring 2.2s ease-out infinite}
 @keyframes ring{from{transform:translate(-50%,-50%) scale(.9);opacity:.95}to{transform:translate(-50%,-50%) scale(1.9);opacity:0}}
+.cover.opened{overflow:hidden}
 .cover.opened .cover-in{transform:scale(2.6)}
 .cover.opened{opacity:0;visibility:hidden}
 
@@ -45,52 +46,54 @@ main{opacity:0;transition:opacity 1s}
 main.show{opacity:1}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s ease}
 .reveal.in{opacity:1;transform:none}
-.collage{padding:34px 0 40px}
-.cal{background:var(--cream);padding-bottom:18px;position:relative}
+.collage{padding:calc(var(--u)*28.2) 2.5% calc(var(--u)*25.8)}
+.cal{background:var(--cream);position:relative}
 .cal .heart{position:absolute;left:82.4%;top:calc(var(--u)*76.6);width:11.8%}
 .cal .grid{position:relative}
-.link{display:block;width:max-content;margin:0 auto;color:var(--wine);font-size:16px;font-weight:400;text-underline-offset:4px;padding:8px}
-.invite{text-align:center;padding:58px 26px 10px}
+.link{display:block;width:max-content;margin:14px auto 0;color:var(--wine);font-size:16px;font-weight:400;text-underline-offset:4px;padding:8px}
+.invite{text-align:center;padding:0 6px 34px}
 .invite .guest{font-size:25px;font-weight:500;line-height:1.4;margin:4px 0 12px;overflow-wrap:anywhere}
 .names{font-size:19px;font-weight:400;line-height:1.7;margin-top:12px}
 .names i{display:block;font:400 26px/1.3 var(--title)}
-.scene{position:relative;aspect-ratio:1181/1345}
-.pola{position:absolute;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.2);transform-origin:0 0}
+.scene{position:relative;aspect-ratio:1181/1345;width:96.5%;margin-top:calc(var(--u)*7)}
+.pola{position:absolute;background:#fff;box-shadow:none;transform-origin:0 0}
 .pola img{position:absolute;left:5%;top:5.5%;width:90%;height:78%;object-fit:cover}
-.pola.l{left:15.9%;top:71.8%;width:33.3%;aspect-ratio:393/456;transform:rotate(-10.7deg)}
-.pola.r{left:54.9%;top:66.1%;width:31.3%;aspect-ratio:370/436;transform:rotate(15.2deg)}
-.pavilion{width:29%;margin:-1% auto 0;position:relative;left:3.6%;mix-blend-mode:multiply}
-.count{text-align:center;padding:34px 10px 48px}
+.pola.l{left:15.9%;top:75.3%;width:33.3%;aspect-ratio:393/456;transform:rotate(-10.7deg)}
+.pola.r{left:54.9%;top:69.6%;width:31.3%;aspect-ratio:370/436;transform:rotate(15.2deg)}
+.pavilion{width:27.4%;margin:0 auto;position:relative;left:3.6%;mix-blend-mode:multiply}
+.count{text-align:center;padding:calc(var(--u)*5.4) 0 calc(var(--u)*5.1)}
 .cd{font:500 calc(var(--u)*15.1)/1 "Bai Jamjuree",sans-serif;color:var(--taupe);-webkit-text-stroke:.6px #7d776f;white-space:nowrap;font-variant-numeric:tabular-nums}
-.cd-l{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;max-width:400px;margin:8px auto 0;font-size:14px;color:var(--soft)}
-.band img{aspect-ratio:1181/1150;object-fit:cover}
-.sched{text-align:center;padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
-.sched ol{list-style:none;margin-top:calc(var(--u)*8)}
-.sched li{margin-bottom:calc(var(--u)*13);font-size:calc(var(--u)*6.66);line-height:1.45}
-.sched li img{width:var(--w);margin:0 auto calc(var(--u)*4)}
-.theme{padding:calc(var(--u)*5) 0 calc(var(--u)*13);text-align:center}
-.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*5) calc(var(--u)*4.4);margin-top:calc(var(--u)*5)}
+.cd-l{margin-top:12px;font-size:18px;color:var(--soft)}
+.band img{aspect-ratio:1000/1043;object-fit:cover}
+.sched{text-align:center;padding:calc(var(--u)*21) 0 0}
+.sched ol{list-style:none;margin-top:calc(var(--u)*7)}
+.sched li{--a:4.8;--b:6;margin-bottom:calc(var(--u)*var(--b));font-size:calc(var(--u)*6.66);line-height:1.45}
+.sched li img{width:var(--w);margin:0 auto calc(var(--u)*var(--a))}
+.sched li:nth-child(2){--a:4.1;--b:11.6}.sched li:nth-child(3){--a:6.2;--b:10}.sched li:nth-child(4){--a:4.3;--b:0}
+.theme{padding:calc(var(--u)*23.5) 0 calc(var(--u)*14.4);text-align:center}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*6.7) calc(var(--u)*4.4);margin-top:calc(var(--u)*6.7)}
 .dots li{list-style:none;width:44%;font-size:calc(var(--u)*10.2);line-height:1.5}
 .dots li:nth-child(3){margin:0 25%}
-.dots i{display:block;width:81.8%;aspect-ratio:1;border-radius:50%;margin:0 auto calc(var(--u)*4)}
-.gal{display:grid;gap:12px;padding:0 4%}
-.gal figure{min-width:0;min-height:0;overflow:hidden;aspect-ratio:299/330}
-.gal figure:last-child{aspect-ratio:2/3}
+.dots i{display:block;width:81.8%;aspect-ratio:1;border-radius:50%;margin:0 auto calc(var(--u)*5.4)}
+.gal{padding:0 4%}
+.gal figure{overflow:hidden;aspect-ratio:920/1047}
+.gal figure:nth-child(2){aspect-ratio:920/1000}
+.gal figure:last-child{aspect-ratio:920/1343;margin-top:calc(var(--u)*4.3)}
 .gal img{height:100%;object-fit:cover}
-.loc{text-align:center;padding:64px 0 56px}
-.loc address{font-style:normal;margin:10px 18px 20px}
-.map{border:0;width:92%;margin:0 auto;height:270px;display:block;background:var(--cream)}
+.loc{text-align:center}
+.loc address{font-style:normal;min-height:calc(var(--u)*35.5);display:flex;align-items:center;justify-content:center;padding:0 14px}
+.loc address a{color:#1c1f86;font-size:calc(var(--u)*4.9);line-height:1.7;text-underline-offset:4px}
+#loc{padding:calc(var(--u)*13.5) 0 0}
+.map{border:0;width:92%;margin:0 auto;height:calc(var(--u)*51.6);display:block;background:var(--cream)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:99px;background:var(--wine);color:#fff;font-weight:400;font-size:17px;text-decoration:none;transition:opacity .2s}
 .btn:active{opacity:.8}.btn[disabled]{opacity:.5}
 .btn.soft{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.loc .btn{margin-top:20px}
-.quote{text-align:center;padding:10px 0 calc(var(--u)*7);font-size:calc(var(--u)*4.06);line-height:1.69;white-space:nowrap}
-.garden{position:relative;aspect-ratio:500/899;overflow:hidden}
-.garden>img{position:absolute;height:100%;width:auto;max-width:none;left:50%;transform:translateX(-51.6%)}
-.garden .btn{position:absolute;left:50%;top:5.2%;width:73%;height:10.4%;transform:translateX(-50%);padding:0;font-size:calc(var(--u)*5.4);font-weight:300;white-space:nowrap;box-shadow:0 8px 22px rgba(143,83,88,.35)}
+.quote{text-align:center;padding:calc(var(--u)*37) 0 0;font-size:calc(var(--u)*4.06);line-height:1.774;white-space:nowrap}
+.garden{position:relative;margin-top:calc(var(--u)*-2.2)}
+.garden .btn{position:absolute;left:11.8%;top:6.9%;width:76.3%;height:10.2%;padding:0;font-size:calc(var(--u)*5.4);font-weight:300;white-space:nowrap;box-shadow:0 8px 26px rgba(143,83,88,.35)}
 
 /* ฟอร์ม */
-.rsvp{padding:40px 20px 60px;scroll-margin-top:0}
+.rsvp{padding:44px 20px 60px;scroll-margin-top:0}
 .steps{display:flex;justify-content:center;gap:8px;margin-bottom:22px}
 .steps i{width:34px;height:3px;background:#e6e1da}.steps i.on{background:var(--wine)}.steps i.done{background:var(--taupe)}
 .step{display:none}.step.active{display:block}
@@ -122,7 +125,8 @@ textarea{min-height:120px;resize:vertical}
 .gift .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 
 /* ปิดท้าย */
-.ending{background:#dfdfdf;padding-top:calc(var(--u)*10);text-align:center}
+.ending{background:#dfdfdf;margin-top:calc(var(--u)*24);padding-top:calc(var(--u)*31);text-align:center}
+.ending .head{width:110%;max-width:none;margin-left:-5%}
 .ending>img{margin-top:8px;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
 
 /* ขอบคุณ */
@@ -139,6 +143,8 @@ textarea{min-height:120px;resize:vertical}
 /* กำหนดการแบบย่อในหน้าขอบคุณ */
 .thanks .top .title{margin:0 -22px}
 .thanks .top{padding-top:52px}
+.thanks .loc address{min-height:0;padding:10px 14px 22px}
+.thanks .loc{padding-bottom:40px}
 .mini{padding:34px 24px 44px}
 .mini h2{font-weight:400;font-size:21px;text-align:center;line-height:1.5}
 .mini ol{list-style:none;margin-top:12px}
@@ -150,25 +156,35 @@ textarea{min-height:120px;resize:vertical}
 
 /* จอคอม: เต็มกว้างตามสัดส่วนหน้าเดสก์ท็อปใน Canva */
 @media (min-width:800px){
-  main.wrap{max-width:1280px;font-size:20px}
-  :root{--u:min(1vw,12.8px)}
+  :root{--u:min(1vw,19.2px)}
   .m{display:none}.d{display:inline}
+  .cover-in{max-width:1920px}
+  .cover-to{left:4%;right:auto;width:25%;top:calc(var(--u)*9);font-size:17px}.cover-to b{display:block;font-size:28px;line-height:1.35}
+  .env::after{left:50.4%;top:56%;width:17%}
+  main.wrap{max-width:1920px;font-size:20px}
+  .collage{padding:calc(var(--u)*6.3) 0 calc(var(--u)*14)}
   .cal .heart{left:75.7%;top:calc(var(--u)*29.9);width:8.2%}
-  .invite{padding-top:90px}.invite .guest{font-size:38px}.names{font-size:26px}.names i{font-size:36px}
+  .scene{width:100%;margin-top:calc(var(--u)*2)}.pola{box-shadow:0 0 2px rgba(0,0,0,.13)}.pola.l{top:71.8%}.pola.r{top:66.1%}
   .pavilion{width:24%}
-  .cd{font-size:calc(var(--u)*11.9)}.cd-l{max-width:none;width:min(66vw,850px);font-size:18px}
-  .sched{padding-top:calc(var(--u)*7)}.sched ol{margin-top:calc(var(--u)*4)}
-  .sched li{font-size:calc(var(--u)*2.25);margin-bottom:calc(var(--u)*5)}.sched li img{width:calc(var(--w)*.35);margin-bottom:calc(var(--u)*1.6)}
-  .theme{padding:calc(var(--u)*2) 0 calc(var(--u)*6)}
-  .dots{gap:0;margin-top:calc(var(--u)*4)}.dots li{width:19.2%;font-size:calc(var(--u)*3.47)}.dots li:nth-child(3){margin:0}.dots i{width:61%;margin-bottom:calc(var(--u)*1.6)}
-  .gal{grid-template-columns:39fr 59fr;grid-template-rows:1fr 1fr;gap:1%;padding:0 1%;aspect-ratio:1181/1060}
-  .gal figure,.gal figure:last-child{aspect-ratio:auto}.gal figure:last-child{grid-area:1/2/3/3}
-  .loc .map{height:460px}
-  .quote{font-size:calc(var(--u)*3.14);line-height:1.7;padding-bottom:calc(var(--u)*5)}
-  .garden{aspect-ratio:1181/899}.garden>img{width:100%;left:0;transform:none}
-  .garden .btn{left:51.6%;width:26.8%;top:5.4%;height:8.6%;font-size:calc(var(--u)*1.99)}
+  .count{padding:calc(var(--u)*5) 0 calc(var(--u)*4.4)}
+  .cd{font-size:calc(var(--u)*11.9)}
+  .band img{aspect-ratio:1000/1144}
+  .sched{padding-top:calc(var(--u)*7.1)}.sched ol{margin-top:calc(var(--u)*5.5)}
+  .sched li{--a:2.3;--b:4.1;font-size:calc(var(--u)*2.25);line-height:1.36}.sched li img{width:var(--d)}
+  .sched li:nth-child(2){--a:3.3;--b:7.7}.sched li:nth-child(3){--a:4;--b:6.6}.sched li:nth-child(4){--a:3.8}
+  .theme{padding:calc(var(--u)*8.4) 0 calc(var(--u)*4.9)}
+  .dots{gap:0;margin-top:calc(var(--u)*4.6)}.dots li{width:19.4%;font-size:calc(var(--u)*3.47)}.dots li:nth-child(3){margin:0}.dots i{width:61%;margin-bottom:calc(var(--u)*1.8)}
+  .gal{display:grid;grid-template-columns:39.6fr 59.6fr;grid-template-rows:45.7fr 42.7fr;column-gap:.8%;padding:0;aspect-ratio:1000/884}
+  .gal figure,.gal figure:nth-child(2),.gal figure:last-child{aspect-ratio:auto;margin:0;min-width:0;min-height:0}.gal figure:last-child{grid-area:1/2/3/3}
+  #loc{padding-top:calc(var(--u)*5.1)}
+  .loc address{min-height:calc(var(--u)*17.4)}.loc address a{font-size:calc(var(--u)*2.4)}
+  .map{height:calc(var(--u)*52.4)}
+  .quote{font-size:calc(var(--u)*3.14);line-height:1.752;padding:calc(var(--u)*11) 0 calc(var(--u)*1.6)}
+  .garden{margin-top:0}
+  .garden .btn{left:38.2%;width:26.8%;top:5.4%;height:8.6%;font-size:calc(var(--u)*1.99)}
   .rsvp{max-width:560px;margin:auto}
-  .ending{padding-top:calc(var(--u)*8)}
+  .ending{margin-top:calc(var(--u)*12);padding-top:calc(var(--u)*10.5)}.ending .head{width:100%;margin-left:0}
+  .thanks .loc address a{font-size:18px}.thanks .map{height:300px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
@@ -178,8 +194,8 @@ textarea{min-height:120px;resize:vertical}
 <!-- ปก: แตะซองเพื่อเปิดการ์ด -->
 <div class="cover" id="cover">
   <div class="cover-in">
-    <img src="images/design/cover.jpg" alt="กริญญาและนรากร พร้อมซองการ์ดแต่งงาน">
-    <p class="cover-to">เรียน <b class="js-guest-cover">แขกผู้มีเกียรติ</b>แตะที่ซองเพื่อเปิดการ์ด</p>
+    <p class="cover-to">เรียน <b class="js-guest-cover">แขกผู้มีเกียรติ</b><span id="coverHint">แตะที่ซองเพื่อเปิดการ์ด</span></p>
+    <picture><source media="(min-width:800px)" srcset="images/design/cover-d.jpg" width="1181" height="1810"><img src="images/design/cover-m.jpg" width="1188" height="2553" alt="กริญญาและนรากร พร้อมซองการ์ดแต่งงาน"></picture>
     <button class="env" id="env" aria-label="เปิดการ์ดแต่งงาน"></button>
   </div>
 </div>
@@ -194,14 +210,6 @@ textarea{min-height:120px;resize:vertical}
   <section class="cal">
     <img class="heart" src="images/design/heart.png" width="242" height="233" alt="">
     <picture><source media="(min-width:800px)" srcset="images/design/t-cal-d.png" width="1237" height="880"><img class="grid" src="images/design/t-cal-m.png" width="856" height="1147" alt="ปฏิทินเดือนมีนาคม 2027 วันแต่งงานคือวันอาทิตย์ที่ 14"></picture>
-    <a class="link" id="calBtn" target="_blank" rel="noopener">บันทึกลงปฏิทิน</a>
-  </section>
-
-  <section class="invite reveal">
-    <p>เรียน</p>
-    <p class="guest js-guest-main">แขกผู้มีเกียรติทุกท่าน</p>
-    <p>ขอเรียนเชิญร่วมเป็นเกียรติ<br>ในงานมงคลสมรสของเรา</p>
-    <p class="names">กริญญา ภูมิกระจาย (นิ่ม)<i>&amp;</i>นรากร กออำไพ (แบงค์)</p>
   </section>
 
   <section class="scene reveal">
@@ -213,7 +221,7 @@ textarea{min-height:120px;resize:vertical}
 
   <section class="count">
     <div class="cd" id="cd" role="timer" aria-label="นับถอยหลังสู่วันงาน"><span data-u="d">000</span>:<span data-u="h">00</span>:<span data-u="m">00</span>:<span data-u="s">00</span></div>
-    <div class="cd-l" id="cdNote"><span>วัน</span><span>ชั่วโมง</span><span>นาที</span><span>วินาที</span></div>
+    <p class="cd-l" id="cdNote" hidden>วันนี้คือวันสำคัญของเรา</p>
   </section>
 
   <figure class="band"><img data-slot loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
@@ -236,18 +244,23 @@ textarea{min-height:120px;resize:vertical}
 
   <section class="loc" id="loc">
     <h2 class="title"><picture><source media="(min-width:800px)" srcset="images/design/t-location-d.png" width="1237" height="84"><img class="head" src="images/design/t-location-m.png" width="856" height="182" loading="lazy" alt="Location"></picture></h2>
-    <address>209 หมู่ 3 ตำบลกุดบาก อำเภอกุดบาก<br>จังหวัดสกลนคร 47180</address>
+    <address><a class="js-maplink" target="_blank" rel="noopener">209 หมู่ 3 ตำบลกุดบาก อำเภอกุดบาก<br>จังหวัดสกลนคร 47180</a></address>
     <iframe class="map js-mapframe" title="แผนที่สถานที่จัดงาน" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    <a class="btn js-maplink" target="_blank" rel="noopener">เปิดใน Google Maps</a>
   </section>
 
   <p class="quote reveal">“เพื่อให้เราสามารถวางแผนในการดูแลท่าน ซึ่งเป็นแขก<br class="m">คนสำคัญได้อย่างเต็มที่<span class="m"> </span><br class="d">ขอรบกวนทุกท่านทำแบบตอบ<br class="m">รับการเข้าร่วมงานภายใน 25 มกราคม 2570<br>ให้เราด้วยนะคะ/ครับ”</p>
   <section class="garden">
-    <img src="images/design/garden.jpg" width="1181" height="899" loading="lazy" alt="">
+    <picture><source media="(min-width:800px)" srcset="images/design/garden.jpg" width="1181" height="899"><img src="images/design/garden-m.jpg" width="1188" height="2200" loading="lazy" alt=""></picture>
     <button class="btn" id="regBtn" type="button">กดเพื่อลงทะเบียนเข้าร่วมงาน</button>
   </section>
 
   <section class="rsvp" id="rsvp" hidden>
+  <div class="invite">
+    <p>เรียน</p>
+    <p class="guest js-guest-main">แขกผู้มีเกียรติทุกท่าน</p>
+    <p>ขอเรียนเชิญร่วมเป็นเกียรติ<br>ในงานมงคลสมรสของเรา</p>
+    <p class="names">กริญญา ภูมิกระจาย (นิ่ม)<i>&amp;</i>นรากร กออำไพ (แบงค์)</p>
+  </div>
     <form class="card" id="form" novalidate>
       <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
 
@@ -341,9 +354,10 @@ textarea{min-height:120px;resize:vertical}
   </section>
   <section class="loc" style="padding-top:0">
     <h2 class="title"><img src="images/design/t-location-m.png" width="856" height="182" loading="lazy" alt="Location"></h2>
-    <address>209 หมู่ 3 ตำบลกุดบาก อำเภอกุดบาก<br>จังหวัดสกลนคร 47180</address>
+    <address><a class="js-maplink" target="_blank" rel="noopener">209 หมู่ 3 ตำบลกุดบาก อำเภอกุดบาก<br>จังหวัดสกลนคร 47180</a></address>
     <iframe class="map js-mapframe" title="แผนที่สถานที่จัดงาน" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    <a class="btn js-maplink" target="_blank" rel="noopener">เปิดใน Google Maps</a>
+    <a style="margin-top:20px" class="btn js-maplink" target="_blank" rel="noopener">เปิดใน Google Maps</a>
+    <a class="link" id="calBtn" target="_blank" rel="noopener">บันทึกลงปฏิทิน</a>
     <button class="edit" id="editBtn" type="button">แก้ไขคำตอบ</button>
   </section>
 </div>
@@ -363,10 +377,10 @@ const CONFIG = {
   mapShortLink: 'https://maps.app.goo.gl/B1wSruSPPrEE1PZ6A',
 
   schedule: [
-    { time: '08.00 น.', title: 'แห่ขันหมาก',         img: 'images/design/tl-khanmak.jpg', width: 56 },
-    { time: '09.00 น.', title: 'พิธีบายศรี',          img: 'images/design/tl-baisri.jpg', width: 69 },
-    { time: '09.30 น.', title: 'พิธีผูกข้อไม้ข้อมือ',     img: 'images/design/tl-tie.jpg', width: 91 },
-    { time: '',         title: 'รับประทาน<br>อาหาร<br>(โต๊ะจีน)', img: 'images/design/tl-dinner.jpg', width: 73 },
+    { time: '08.00 น.', title: 'แห่ขันหมาก',         img: 'images/design/tl-khanmak.jpg', width: 61, desktop: 20 },
+    { time: '09.00 น.', title: 'พิธีบายศรี',          img: 'images/design/tl-baisri.jpg', width: 69, desktop: 22.5 },
+    { time: '09.30 น.', title: 'พิธีผูกข้อไม้ข้อมือ',     img: 'images/design/tl-tie.jpg', width: 90, desktop: 29.6 },
+    { time: '',         title: 'รับประทาน<br>อาหาร<br>(โต๊ะจีน)', img: 'images/design/tl-dinner.jpg', width: 73, desktop: 23.7 },
   ],
 
   theme: ['#E8B7C8', '#BFD7EA', '#CFC7E8', '#C9D6C1', '#E8D397'],
@@ -374,16 +388,26 @@ const CONFIG = {
   // รูปที่ใช้สุ่ม: การ์ดหยิบไป 6 รูปต่อแขก 1 คน
   // focus = ตำแหน่งใบหน้าในรูป
   photos: [
-    { src: 'images/photo1.jpg', focus: '55% 22%' },
-    { src: 'images/photo2.jpg', focus: '50% 28%' },
-    { src: 'images/photo3.jpg', focus: '50% 78%' },
-    { src: 'images/photo4.jpg', focus: '50% 42%' },
-    { src: 'images/photo5.jpg', focus: '50% 40%' },
-    { src: 'images/photo6.jpg', focus: '50% 78%' },
+    { src: 'images/design/p1.jpg', focus: '55% 22%' },
+    { src: 'images/design/p2.jpg', focus: '50% 28%' },
+    { src: 'images/design/p3.jpg', focus: '50% 78%' },
+    { src: 'images/design/p4.jpg', focus: '50% 42%' },
+    { src: 'images/design/p5.jpg', focus: '50% 40%' },
+    { src: 'images/design/p6.jpg', focus: '50% 78%' },
     { src: 'images/design/g-sit.jpg',   focus: '50% 75%' },
     { src: 'images/design/g-hug.jpg',   focus: '50% 45%' },
     { src: 'images/design/g-hands.jpg', focus: '50% 25%' },
     { src: 'images/design/g-cake.jpg',  focus: '50% 60%' },
+  ],
+
+  // ลิงก์ที่ไม่มีชื่อแขกใช้รูปชุดเดียวกับใน Canva เรียงตามตำแหน่งในการ์ด
+  canvaPhotos: [
+    { src: 'images/design/p3.jpg',      focus: '50% 100%' },
+    { src: 'images/design/g-cake.jpg',  focus: '50% 58%' },
+    { src: 'images/design/p6.jpg',      focus: '50% 90%' },
+    { src: 'images/design/g-hug.jpg',   focus: '50% 46%' },
+    { src: 'images/design/g-hands.jpg', focus: '50% 45%' },
+    { src: 'images/design/g-sit.jpg',   focus: '50% 60%' },
   ],
 
   gift: { qrImage: 'images/qr.jpg' },
@@ -406,13 +430,13 @@ if (guestName) {
 
 /* ---------- random photos (สุ่มรูป) ----------
    มีชื่อแขก → สุ่มแบบคงที่ตามชื่อ (แขกแต่ละคนเห็นชุดรูปต่างกัน แต่เปิดซ้ำเห็นแบบเดิม)
-   ไม่มีชื่อ → สุ่มใหม่ทุกครั้งที่เปิด */
+   ไม่มีชื่อ → ใช้รูปตามแบบใน Canva */
 function hashStr(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const rand = mulberry32(guestName ? hashStr(guestName) : (Math.random()*2**32)>>>0);
+const rand = mulberry32(hashStr(guestName));
 const pool = CONFIG.photos.slice();
 for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-$$('img[data-slot]').forEach((img, i) => { const p = pool[i % pool.length]; img.src = p.src; img.style.objectPosition = p.focus; });
+$$('img[data-slot]').forEach((img, i) => { const p = guestName ? pool[i % pool.length] : CONFIG.canvaPhotos[i]; img.src = p.src; img.style.objectPosition = p.focus; });
 
 /* ---------- โทนสี ---------- */
 $('#dots').innerHTML = CONFIG.theme.map(c => `<li><i style="background:${c}"></i>${c}</li>`).join('');
@@ -436,7 +460,7 @@ function loadMaps(scope){ $$('.js-mapframe', scope).forEach(f => { if (!f.src &&
 })();
 
 /* ---------- schedule ---------- */
-const schedHTML = CONFIG.schedule.map(e => `<li class="reveal" style="--w:${e.width}%"><img src="${e.img}" alt="" loading="lazy">${e.time ? e.time + '<br>' : ''}${e.title}</li>`).join('');
+const schedHTML = CONFIG.schedule.map(e => `<li class="reveal" style="--w:${e.width}%;--d:${e.desktop}%"><img src="${e.img}" alt="">${e.time ? e.time + '<br>' : ''}${e.title}</li>`).join('');
 $$('.js-schedule').forEach(el => el.innerHTML = schedHTML);
 $('#mini').innerHTML = CONFIG.schedule.map(e => ({ ...e, title: e.title.replace('<br>(', ' (').replace('<br>', '') })).map(e => `<li><img src="${e.img}" alt="">${e.time ? `<time>${e.time}</time><span>${e.title}</span>` : `<span class="wide">${e.title}</span>`}</li>`).join('');
 
@@ -452,7 +476,7 @@ function tick(){
   $('[data-u=h]').textContent = String(h).padStart(2,'0');
   $('[data-u=m]').textContent = String(m).padStart(2,'0');
   $('[data-u=s]').textContent = String(s).padStart(2,'0');
-  if (target <= Date.now()) { $('#cdNote').style.display = 'block'; $('#cdNote').textContent = 'วันนี้คือวันสำคัญของเรา'; }
+  if (target <= Date.now()) { $('#cdNote').hidden = false; }
 }
 tick(); setInterval(tick, 1000);
 
@@ -482,7 +506,9 @@ function openCard(){
     observeReveals(); loadMaps($('#loc'));
   }, 700);
 }
-$('#env').addEventListener('click', openCard);
+$('#cover').addEventListener('click', openCard);
+{ const c = $('#cover'), hint = () => { if (c.scrollHeight > c.clientHeight + 60) $('#coverHint').textContent = 'เลื่อนลงแล้วแตะที่ซองเพื่อเปิดการ์ด'; };
+  addEventListener('load', hint); }
 $('#regBtn').addEventListener('click', () => { $('#rsvp').hidden = false; $('#rsvp').scrollIntoView({ behavior: 'smooth' }); });
 
 /* ---------- RSVP wizard ---------- */
