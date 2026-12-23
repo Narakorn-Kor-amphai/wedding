@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karinya &amp; Narakorn · 14 มีนาคม 2570</title>
+<meta name="description" content="ขอเรียนเชิญร่วมงานมงคลสมรส กริญญา &amp; นรากร วันอาทิตย์ที่ 14 มีนาคม 2570 ณ อ.กุดบาก จ.สกลนคร">
+<meta property="og:title" content="Karinya &amp; Narakorn · Wedding">
+<meta property="og:description" content="วันอาทิตย์ที่ 14 มีนาคม 2570 · กุดบาก สกลนคร">
+<meta property="og:image" content="https://narakorn-kor-amphai.github.io/wedding/images/photo2.jpg">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#e2e1e2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Chakra+Petch:wght@500&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--soft:#6d6864;--line:#d9d3cb;--cream:#f5eee4;--wine:#8f5358;--taupe:#b6aa9b;--title:"Italiana","Sarabun",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:300 17px/1.7 "Sarabun",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+body.locked{overflow:hidden;height:100svh}
+img{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+[hidden]{display:none!important}
+b{font-weight:500}
+.wrap{max-width:520px;margin:0 auto;position:relative;background:#fff;overflow:hidden}
+.title{font:400 clamp(38px,11.5vw,58px)/1.1 var(--title);text-align:center;text-transform:uppercase}
+
+/* ปก */
+.cover{position:fixed;inset:0;z-index:50;background:#e2e1e2;display:flex;justify-content:center;overflow:hidden;transition:opacity .9s ease .5s,visibility 0s 1.4s}
+.cover-in{position:relative;width:100%;max-width:min(520px,58.5svh);height:100%;overflow:hidden;transition:transform 1.4s cubic-bezier(.5,0,.3,1);transform-origin:50% 84%}
+.cover-in>img{position:absolute;left:0;bottom:0;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:50% 100%}
+.cover-to{position:absolute;top:max(22px,4svh);left:20px;right:20px;text-align:center;font-size:15px;line-height:1.5;color:#4c4846}
+.cover-to b{display:block;font-size:22px;color:#111}
+.env{position:absolute;left:12%;right:12%;bottom:3%;aspect-ratio:900/640}
+.env::after{content:"";position:absolute;left:50.4%;top:56%;width:17%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;animation:ring 2.2s ease-out infinite}
+@keyframes ring{from{transform:translate(-50%,-50%) scale(.9);opacity:.95}to{transform:translate(-50%,-50%) scale(1.9);opacity:0}}
+.cover.opened .cover-in{transform:scale(2.6)}
+.cover.opened{opacity:0;visibility:hidden}
+
+/* เนื้อหา */
+main{opacity:0;transition:opacity 1s}
+main.show{opacity:1}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+.collage{padding:34px 0 40px}
+.cal{background:var(--cream);padding:34px 20px 30px}
+.cal header{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--title);line-height:1.1;margin-bottom:16px}
+.cal header span:first-child{font-size:clamp(40px,12vw,58px)}
+.cal header span:last-child{font-size:clamp(27px,8vw,40px)}
+.cal table{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var(--title);text-align:center}
+.cal th{font-weight:400;font-size:20px;padding:6px 0}
+.cal td{font-size:clamp(25px,7vw,34px);height:clamp(50px,14vw,68px);border-top:1px solid #8d877f}
+.cal td.day{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.5' cy='.5' r='.6'%3E%3Cstop offset='.1' stop-color='%23e27a86'/%3E%3Cstop offset='.65' stop-color='%23f0b4b9'/%3E%3Cstop offset='1' stop-color='%23f7d3d3'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M50 90C30 74 3 54 3 29 3 13 15 3 28 3c10 0 18 6 22 14C54 9 62 3 72 3c13 0 25 10 25 26 0 25-27 45-47 61z'/%3E%3C/svg%3E") 50% 55%/contain no-repeat}
+.link{display:block;width:max-content;margin:18px auto 0;color:var(--wine);font-size:16px;font-weight:400;text-underline-offset:4px;padding:8px}
+.invite{text-align:center;padding:58px 26px 10px}
+.invite .guest{font-size:25px;font-weight:500;line-height:1.4;margin:4px 0 12px;overflow-wrap:anywhere}
+.names{font-size:19px;font-weight:400;line-height:1.7;margin-top:12px}
+.names i{display:block;font:400 26px/1.3 var(--title)}
+.scene{position:relative;aspect-ratio:1181/1345}
+.pola{position:absolute;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.2);transform-origin:0 0}
+.pola img{position:absolute;left:5%;top:5.5%;width:90%;height:78%;object-fit:cover}
+.pola.l{left:15.9%;top:71.8%;width:33.3%;aspect-ratio:393/456;transform:rotate(-10.7deg)}
+.pola.r{left:54.9%;top:66.1%;width:31.3%;aspect-ratio:370/436;transform:rotate(15.2deg)}
+.pavilion{width:38%;margin:-2% auto 0;position:relative;left:3.6%;mix-blend-mode:multiply}
+.count{text-align:center;padding:34px 10px 48px}
+.cd{font:500 clamp(43px,13.6vw,72px)/1 "Chakra Petch",sans-serif;color:var(--taupe);-webkit-text-stroke:.6px #7d776f;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd-l{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;max-width:400px;margin:8px auto 0;font-size:14px;color:var(--soft)}
+.band img{aspect-ratio:1181/1150;object-fit:cover}
+.sched{text-align:center;padding:60px 20px 30px}
+.sched ol{list-style:none;margin-top:34px}
+.sched li{margin-bottom:46px;font-size:21px;line-height:1.5}
+.sched li img{width:auto;height:180px;margin:0 auto 14px;max-width:86%;object-fit:contain}
+.theme{padding:20px 16px 56px;text-align:center}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 20px;margin-top:30px}
+.dots li{list-style:none;width:27%;font-size:16px}
+.dots i{display:block;aspect-ratio:1;border-radius:50%;margin-bottom:8px}
+.gal{display:grid;grid-template-columns:39fr 59fr;grid-template-rows:1fr 1fr;gap:8px;padding:0 8px;aspect-ratio:1181/1070}
+.gal figure{min-width:0;min-height:0;overflow:hidden}
+.gal figure:last-child{grid-area:1/2/3/3}
+.gal img{height:100%;object-fit:cover}
+.loc{text-align:center;padding:64px 18px 56px}
+.loc address{font-style:normal;margin:14px 0 20px}
+.map{border:0;width:100%;height:270px;display:block;background:var(--cream)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:99px;background:var(--wine);color:#fff;font-weight:400;font-size:17px;text-decoration:none;transition:opacity .2s}
+.btn:active{opacity:.8}.btn[disabled]{opacity:.5}
+.btn.soft{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.loc .btn{margin-top:20px}
+.quote{text-align:center;padding:10px 22px 24px;font-size:19px;line-height:1.75;text-wrap:balance}
+.garden{position:relative;aspect-ratio:640/899;overflow:hidden}
+.garden>img{position:absolute;height:100%;width:auto;max-width:none;left:50%;transform:translateX(-51.6%)}
+.garden .btn{position:absolute;left:50%;top:6.4%;width:55%;height:10.6%;transform:translateX(-50%);padding:0;font-size:clamp(14px,4vw,19px);box-shadow:0 8px 22px rgba(143,83,88,.35)}
+
+/* ฟอร์ม */
+.rsvp{padding:40px 20px 60px;scroll-margin-top:0}
+.steps{display:flex;justify-content:center;gap:8px;margin-bottom:22px}
+.steps i{width:34px;height:3px;background:#e6e1da}.steps i.on{background:var(--wine)}.steps i.done{background:var(--taupe)}
+.step{display:none}.step.active{display:block}
+.step h3{font-weight:400;font-size:25px;text-align:center;line-height:1.4}
+.muted{text-align:center;color:var(--soft);font-size:16px;margin-bottom:14px}
+label.f{display:block;font-weight:400;font-size:16px;margin:20px 0 7px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+textarea{min-height:120px;resize:vertical}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{position:relative}.choice input{position:absolute;opacity:0;inset:0}
+.choice span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:68px;padding:10px;border:1px solid var(--line);border-radius:10px;line-height:1.4;cursor:pointer;font-weight:400}
+.choice input:checked+span{background:var(--wine);border-color:var(--wine);color:#fff}
+.choice input:focus-visible+span{outline:2px solid var(--wine);outline-offset:3px}
+.stepper{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 14px;border:1px solid var(--line);border-radius:10px}
+.stepper .ctl{display:flex;align-items:center;gap:10px}
+.stepper button{width:44px;height:44px;border-radius:50%;background:var(--cream);font-size:22px;line-height:1}
+.stepper output{min-width:28px;text-align:center;font-weight:500;font-size:19px}
+.reveal-box{display:none}.reveal-box.show{display:block}
+.loc-mini{margin-top:20px;padding:16px;border-radius:10px;background:var(--cream);font-size:16px}
+.loc-mini b{display:block}.loc-mini .map{height:190px;margin:12px 0}.loc-mini .btn{width:100%}
+.checks{display:grid;gap:8px}
+.check{display:flex;gap:10px;align-items:center;min-height:50px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--wine);flex:none}
+.nav{display:flex;gap:10px;margin-top:22px}.nav .btn:last-child{flex:1}
+.err{color:#a3303c;font-size:16px;font-weight:400;margin-top:12px;min-height:1em;text-align:center}
+.gift{margin-top:24px;text-align:center;padding:22px 16px;border-radius:10px;background:var(--cream)}
+.gift h4{font-weight:400;font-size:21px}
+.gift .js-qr{max-width:280px;margin:12px auto;border-radius:12px}
+.gift .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+
+/* ปิดท้าย */
+.ending{background:#dfdfdf;padding-top:56px;text-align:center}
+.ending p{font:400 clamp(24px,7vw,36px)/1.45 var(--title);text-transform:uppercase;padding:0 14px;position:relative;z-index:1;text-wrap:balance}
+.ending img{margin-top:8px;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+
+/* ขอบคุณ */
+.thanks{display:none;min-height:100svh}.thanks.show{display:block}
+.thanks .top{text-align:center;padding:70px 22px 0}
+.thanks .top p{margin-top:14px}
+.thanks .names{margin-top:26px}
+.edit{display:block;margin:26px auto 0;padding:10px;color:var(--soft);font-size:16px;text-decoration:underline;text-underline-offset:4px}
+
+.music{position:fixed;right:14px;bottom:16px;z-index:70;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2);display:none;place-items:center;color:var(--wine)}
+.music.show{display:grid}.music.playing svg{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:99px;font-size:16px;opacity:0;transition:opacity .3s;z-index:80;pointer-events:none}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body class="locked">
+
+<!-- ปก: แตะซองเพื่อเปิดการ์ด -->
+<div class="cover" id="cover">
+  <div class="cover-in">
+    <img src="images/design/cover.jpg" alt="กริญญาและนรากร พร้อมซองการ์ดแต่งงาน">
+    <p class="cover-to">เรียน <b class="js-guest-cover">แขกผู้มีเกียรติ</b>แตะที่ซองเพื่อเปิดการ์ด</p>
+    <button class="env" id="env" aria-label="เปิดการ์ดแต่งงาน"></button>
+  </div>
+</div>
+
+<button class="music" id="music" aria-label="เปิด/ปิดเพลง"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+<audio id="audio" loop preload="none"></audio>
+<div class="toast" id="toast" role="status"></div>
+
+<main id="main" class="wrap">
+  <section class="collage reveal"><img src="images/design/collage.jpg" width="1181" height="2294" alt="คอลลาจภาพ Narakorn &amp; Karinya กับป้ายวันที่ 14 March 2027"></section>
+
+  <section class="cal">
+    <header><span>MARCH</span><span>03·2027</span></header>
+    <table aria-label="ปฏิทินเดือนมีนาคม 2027 งานแต่งวันอาทิตย์ที่ 14"><thead><tr><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th></tr></thead><tbody id="calBody"></tbody></table>
+    <a class="link" id="calBtn" target="_blank" rel="noopener">บันทึกลงปฏิทิน</a>
+  </section>
+
+  <section class="invite reveal">
+    <p>เรียน</p>
+    <p class="guest js-guest-main">แขกผู้มีเกียรติทุกท่าน</p>
+    <p>ขอเรียนเชิญร่วมเป็นเกียรติ<br>ในงานมงคลสมรสของเรา</p>
+    <p class="names">กริญญา ภูมิกระจาย (นิ่ม)<i>&amp;</i>นรากร กออำไพ (แบงค์)</p>
+  </section>
+
+  <section class="scene reveal">
+    <img src="images/design/scene.jpg" width="1181" height="1225" loading="lazy" alt="">
+    <figure class="pola l"><img data-slot="small" loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
+    <figure class="pola r"><img data-slot="small" loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
+  </section>
+  <img class="pavilion reveal" src="images/design/pavilion.jpg" width="280" height="444" loading="lazy" alt="">
+
+  <section class="count">
+    <div class="cd" id="cd" role="timer" aria-label="นับถอยหลังสู่วันงาน"><span data-u="d">000</span>:<span data-u="h">00</span>:<span data-u="m">00</span>:<span data-u="s">00</span></div>
+    <div class="cd-l" id="cdNote"><span>วัน</span><span>ชั่วโมง</span><span>นาที</span><span>วินาที</span></div>
+  </section>
+
+  <figure class="band"><img data-slot="big" loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
+
+  <section class="sched">
+    <h2 class="title">Wedding Day Timeline</h2>
+    <ol class="js-schedule"></ol>
+  </section>
+
+  <section class="theme">
+    <h2 class="title">Theme Code</h2>
+    <ul class="dots" id="dots"></ul>
+  </section>
+
+  <section class="gal">
+    <figure><img data-slot="small" loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
+    <figure><img data-slot="small" loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
+    <figure><img data-slot="big" loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
+  </section>
+
+  <section class="loc" id="loc">
+    <h2 class="title">Location</h2>
+    <address>209 หมู่ 3 ตำบลกุดบาก อำเภอกุดบาก<br>จังหวัดสกลนคร 47180</address>
+    <iframe class="map js-mapframe" title="แผนที่สถานที่จัดงาน" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <a class="btn js-maplink" target="_blank" rel="noopener">เปิดใน Google Maps</a>
+  </section>
+
+  <p class="quote reveal">“เพื่อให้เราสามารถวางแผนในการดูแลท่าน ซึ่งเป็นแขกคนสำคัญได้อย่างเต็มที่ ขอรบกวนทุกท่านทำแบบตอบรับการเข้าร่วมงานภายใน <b>25 มกราคม 2570</b> ให้เราด้วยนะคะ/ครับ”</p>
+  <section class="garden">
+    <img src="images/design/garden.jpg" width="1181" height="899" loading="lazy" alt="">
+    <button class="btn" id="regBtn" type="button">กดเพื่อลงทะเบียนเข้าร่วมงาน</button>
+  </section>
+
+  <section class="rsvp" id="rsvp" hidden>
+    <form class="card" id="form" novalidate>
+      <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <!-- Step 1: attendance -->
+      <div class="step" data-step="1">
+        <h3>สะดวกมาร่วมงานไหม?</h3>
+        <p class="muted">รบกวนตอบกลับภายใน 25 มกราคม 2570</p>
+        <label class="f" for="fName">ชื่อของคุณ</label>
+        <input type="text" id="fName" name="name" autocomplete="name" placeholder="ชื่อ - นามสกุล / ชื่อเล่น">
+        <label class="f">การเข้าร่วม</label>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="attending" value="yes"><span>สะดวกมาร่วมงาน</span></label>
+          <label class="choice"><input type="radio" name="attending" value="no"><span>ไม่สะดวก<br>ขอส่งคำอวยพร</span></label>
+        </div>
+        <div class="reveal-box" id="attendBox">
+          <label class="f">จำนวนผู้มาร่วมงาน (รวมตัวคุณ)</label>
+          <div class="stepper"><span>ท่าน</span><div class="ctl"><button type="button" data-step-for="guests" data-d="-1">−</button><output id="guests">1</output><button type="button" data-step-for="guests" data-d="1">+</button></div></div>
+          <label class="f" for="fPhone">เบอร์โทรติดต่อ (ไม่บังคับ)</label>
+          <input type="tel" id="fPhone" name="phone" autocomplete="tel" placeholder="08x-xxx-xxxx">
+          <div class="loc-mini">
+            <b>สถานที่จัดงาน</b>
+            209 หมู่ 3 ต.กุดบาก อ.กุดบาก จ.สกลนคร 47180
+            <iframe class="map js-mapframe" title="แผนที่สถานที่จัดงาน" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <a class="btn soft js-maplink" target="_blank" rel="noopener">เปิดเส้นทางใน Google Maps</a>
+          </div>
+        </div>
+        <p class="err" id="err1"></p>
+        <div class="nav"><button type="button" class="btn" data-next>ถัดไป</button></div>
+      </div>
+
+      <!-- Step 2: accommodation -->
+      <div class="step" data-step="2">
+        <h3>ที่พักสำหรับแขก</h3>
+        <p class="muted">ให้บ่าวสาวช่วยจองที่พักใกล้งานให้ไหม?</p>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="stay" value="yes"><span>ช่วยจองให้หน่อย</span></label>
+          <label class="choice"><input type="radio" name="stay" value="no"><span>ไม่ต้อง<br>จัดการเองได้</span></label>
+        </div>
+        <div class="reveal-box" id="stayBox">
+          <label class="f">จำนวนผู้เข้าพัก</label>
+          <div class="stepper"><span>คน</span><div class="ctl"><button type="button" data-step-for="stayPeople" data-d="-1">−</button><output id="stayPeople">1</output><button type="button" data-step-for="stayPeople" data-d="1">+</button></div></div>
+          <label class="f">จำนวนห้อง</label>
+          <div class="stepper"><span>ห้อง</span><div class="ctl"><button type="button" data-step-for="stayRooms" data-d="-1">−</button><output id="stayRooms">1</output><button type="button" data-step-for="stayRooms" data-d="1">+</button></div></div>
+          <label class="f">คืนที่ต้องการเข้าพัก</label>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="nights" value="คืนวันเสาร์ 13 มี.ค." checked> คืนวันเสาร์ที่ 13 มี.ค. (ก่อนวันงาน)</label>
+            <label class="check"><input type="checkbox" name="nights" value="คืนวันอาทิตย์ 14 มี.ค."> คืนวันอาทิตย์ที่ 14 มี.ค. (หลังวันงาน)</label>
+          </div>
+          <label class="f" for="fStayNote">หมายเหตุ (ไม่บังคับ)</label>
+          <input type="text" id="fStayNote" name="stayNote" placeholder="เช่น ขอเตียงแยก / มีเด็กเล็ก">
+        </div>
+        <p class="err" id="err2"></p>
+        <div class="nav"><button type="button" class="btn soft" data-back>ย้อนกลับ</button><button type="button" class="btn" data-next>ถัดไป</button></div>
+      </div>
+
+      <!-- Step 3: blessing + gift -->
+      <div class="step" data-step="3">
+        <h3>ส่งคำอวยพร</h3>
+        <p class="muted">ทุกถ้อยคำจะเป็นความทรงจำที่ล้ำค่าของเรา</p>
+        <label class="f" for="fWish">คำอวยพรถึงบ่าวสาว</label>
+        <textarea id="fWish" name="wish" placeholder="ขอให้รักกันตลอดไป..."></textarea>
+        <div class="gift">
+          <h4>ร่วมแสดงความยินดี</h4>
+          <p>สแกน QR เพื่อร่วมยินดีกับบ่าวสาว ไม่บังคับ</p>
+          <img class="js-qr" width="900" height="1080" alt="QR พร้อมเพย์ นางสาวกริญญา ภูมิกระจาย">
+          <div class="row"><a class="btn soft js-qr-dl" download="QR-Karinya-Narakorn.jpg">บันทึก QR</a></div>
+          <label class="check"><input type="checkbox" name="gifted" value="yes"> ร่วมแสดงความยินดีแล้ว</label>
+        </div>
+        <p class="err" id="err3"></p>
+        <div class="nav"><button type="button" class="btn soft" data-back>ย้อนกลับ</button><button type="submit" class="btn" id="submitBtn">ส่งคำตอบ</button></div>
+      </div>
+    </form>
+  </section>
+
+  <section class="ending">
+    <p>On our special day we warmly invite you to share one of the most meaningful moments of our lives</p>
+    <img src="images/design/ending.jpg" width="1142" height="1013" loading="lazy" alt="นรากรและกริญญาถือป้าย MR และ MRS">
+  </section>
+</main>
+
+<!-- หน้าขอบคุณ: ชื่อบ่าวสาว กำหนดการ และแผนที่ -->
+<div class="thanks wrap" id="thanks">
+  <div class="top">
+    <h1 class="title">Thank you</h1>
+    <p id="thanksMsg"></p>
+    <p class="names">นางสาวกริญญา ภูมิกระจาย (นิ่ม)<i>&amp;</i>นายนรากร กออำไพ (แบงค์)</p>
+  </div>
+  <section class="sched">
+    <h2 class="title">Wedding Day Timeline</h2>
+    <p style="margin-top:12px">วันอาทิตย์ที่ 14 มีนาคม 2570</p>
+    <ol class="js-schedule"></ol>
+  </section>
+  <section class="loc" style="padding-top:0">
+    <h2 class="title">Location</h2>
+    <address>209 หมู่ 3 ตำบลกุดบาก อำเภอกุดบาก<br>จังหวัดสกลนคร 47180</address>
+    <iframe class="map js-mapframe" title="แผนที่สถานที่จัดงาน" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <a class="btn js-maplink" target="_blank" rel="noopener">เปิดใน Google Maps</a>
+    <button class="edit" id="editBtn" type="button">แก้ไขคำตอบ</button>
+  </section>
+</div>
+
+<script>
+/* ============ ตั้งค่าการ์ด: แก้ข้อมูลตรงนี้ได้เลย ============ */
+const CONFIG = {
+  // URL ของ Google Apps Script สำหรับเก็บคำตอบลง Google Sheet
+  sheetEndpoint: 'https://script.google.com/macros/s/AKfycbzb1jv4bEfrgchsIH46JnqayPbooe0jcBJ261Ml-3VhdBI_6sjmeBzkIkBGYds_C_Ssfg/exec',
+
+  // เวลาเริ่มงาน (เวลาไทย) ใช้นับถอยหลังและบันทึกปฏิทิน
+  eventStart: '2027-03-14T08:00:00+07:00',
+  eventEnd:   '2027-03-14T13:00:00+07:00',
+
+  address: '209 หมู่ 3 ตำบลกุดบาก อำเภอกุดบาก จังหวัดสกลนคร 47180',
+  mapQuery: '17.075461,103.819129',
+  mapShortLink: 'https://maps.app.goo.gl/B1wSruSPPrEE1PZ6A',
+
+  schedule: [
+    { time: '08.00 น.', title: 'แห่ขันหมาก',         img: 'images/design/tl-khanmak.jpg' },
+    { time: '09.00 น.', title: 'พิธีบายศรี',          img: 'images/design/tl-baisri.jpg' },
+    { time: '09.30 น.', title: 'พิธีผูกข้อไม้ข้อมือ',     img: 'images/design/tl-tie.jpg' },
+    { time: '',         title: 'รับประทานอาหาร (โต๊ะจีน)', img: 'images/design/tl-dinner.jpg' },
+  ],
+
+  theme: ['#E8B7C8', '#BFD7EA', '#CFC7E8', '#C9D6C1', '#E8D397'],
+
+  // รูปที่ใช้สุ่ม: การ์ดหยิบไป 6 รูปต่อแขก 1 คน
+  // focus = ตำแหน่งใบหน้า, small = ไฟล์เล็ก ใช้เฉพาะช่องเล็ก
+  photos: [
+    { src: 'images/photo1.jpg', focus: '55% 22%' },
+    { src: 'images/photo2.jpg', focus: '50% 28%' },
+    { src: 'images/photo3.jpg', focus: '50% 78%' },
+    { src: 'images/photo4.jpg', focus: '50% 42%' },
+    { src: 'images/photo5.jpg', focus: '50% 40%' },
+    { src: 'images/photo6.jpg', focus: '50% 78%' },
+    { src: 'images/design/g-sit.jpg',   focus: '50% 78%' },
+    { src: 'images/design/g-hug.jpg',   focus: '45% 40%', small: true },
+    { src: 'images/design/g-hands.jpg', focus: '42% 30%', small: true },
+    { src: 'images/design/g-cake.jpg',  focus: '55% 40%', small: true },
+  ],
+
+  gift: { qrImage: 'images/qr.jpg' },
+  music: '',   // ไฟล์เพลง เช่น 'music/song.mp3'
+};
+/* ============================================================ */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const params = new URLSearchParams(location.search);
+const guestName = (params.get('to') || params.get('guest') || '').trim().slice(0, 80);
+const STORE_KEY = 'nim-bank-rsvp:' + (guestName || '_');
+
+/* ---------- guest name ---------- */
+if (guestName) {
+  $('.js-guest-cover').textContent = guestName;
+  $('.js-guest-main').textContent = guestName;
+  $('#fName').value = guestName;
+}
+
+/* ---------- random photos (สุ่มรูป) ----------
+   มีชื่อแขก → สุ่มแบบคงที่ตามชื่อ (แขกแต่ละคนเห็นชุดรูปต่างกัน แต่เปิดซ้ำเห็นแบบเดิม)
+   ไม่มีชื่อ → สุ่มใหม่ทุกครั้งที่เปิด */
+function hashStr(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rand = mulberry32(guestName ? hashStr(guestName) : (Math.random()*2**32)>>>0);
+const pool = CONFIG.photos.slice();
+for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+// ช่องใหญ่เลือกก่อนจากไฟล์ใหญ่ แล้วช่องเล็กใช้รูปที่เหลือ จึงไม่มีรูปซ้ำ
+['big', 'small'].forEach(size => $$(`img[data-slot=${size}]`).forEach(img => {
+  const p = pool.splice(size === 'big' ? pool.findIndex(x => !x.small) : 0, 1)[0];
+  img.src = p.src; img.style.objectPosition = p.focus;
+}));
+
+/* ---------- ปฏิทินมีนาคม 2027 (วันที่ 1 ตรงกับวันจันทร์) ---------- */
+$('#calBody').innerHTML = [0, 1, 2, 3, 4].map(w => '<tr>' + [1, 2, 3, 4, 5, 6, 7].map(d => {
+  const n = w * 7 + d; return `<td${n === 14 ? ' class="day"' : ''}>${n <= 31 ? n : ''}</td>`; }).join('') + '</tr>').join('');
+$('#dots').innerHTML = CONFIG.theme.map(c => `<li><i style="background:${c}"></i>${c}</li>`).join('');
+
+/* ---------- map ---------- */
+const q = encodeURIComponent(CONFIG.mapQuery || CONFIG.address);
+$$('.js-maplink').forEach(a => a.href = CONFIG.mapShortLink || `https://www.google.com/maps/search/?api=1&query=${q}`);
+$$('.js-mapframe').forEach(f => f.dataset.src = `https://maps.google.com/maps?q=${q}&z=15&hl=th&output=embed`);
+function loadMaps(scope){ $$('.js-mapframe', scope).forEach(f => { if (!f.src && f.dataset.src) f.src = f.dataset.src; }); }
+
+/* ---------- calendar ---------- */
+(function(){
+  const f = d => new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const u = new URL('https://calendar.google.com/calendar/render');
+  u.searchParams.set('action','TEMPLATE');
+  u.searchParams.set('text','งานแต่งงาน นิ่ม & แบงค์');
+  u.searchParams.set('dates', f(CONFIG.eventStart) + '/' + f(CONFIG.eventEnd));
+  u.searchParams.set('location', CONFIG.address);
+  u.searchParams.set('details','พิธีมงคลสมรส กริญญา ภูมิกระจาย & นรากร กออำไพ');
+  $('#calBtn').href = u.toString();
+})();
+
+/* ---------- schedule ---------- */
+const schedHTML = CONFIG.schedule.map(e => `<li class="reveal"><img src="${e.img}" alt="" loading="lazy">${e.time ? e.time + '<br>' : ''}${e.title}</li>`).join('');
+$$('.js-schedule').forEach(el => el.innerHTML = schedHTML);
+
+/* ---------- countdown ---------- */
+const target = new Date(CONFIG.eventStart).getTime();
+function tick(){
+  let diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff/864e5); diff -= d*864e5;
+  const h = Math.floor(diff/36e5); diff -= h*36e5;
+  const m = Math.floor(diff/6e4); diff -= m*6e4;
+  const s = Math.floor(diff/1e3);
+  $('[data-u=d]').textContent = String(d).padStart(3,'0');
+  $('[data-u=h]').textContent = String(h).padStart(2,'0');
+  $('[data-u=m]').textContent = String(m).padStart(2,'0');
+  $('[data-u=s]').textContent = String(s).padStart(2,'0');
+  if (target <= Date.now()) { $('#cdNote').style.display = 'block'; $('#cdNote').textContent = 'วันนี้คือวันสำคัญของเรา'; }
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- gift / QR ---------- */
+$('.js-qr').src = CONFIG.gift.qrImage;
+$('.js-qr-dl').href = CONFIG.gift.qrImage;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200); }
+
+/* ---------- music ---------- */
+const audio = $('#audio'), musicBtn = $('#music');
+if (CONFIG.music) { audio.src = CONFIG.music; musicBtn.classList.add('show'); }
+musicBtn.onclick = () => { if (audio.paused) { audio.play(); musicBtn.classList.add('playing'); } else { audio.pause(); musicBtn.classList.remove('playing'); } };
+
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+function observeReveals(){ $$('.reveal:not(.in)').forEach(el => io.observe(el)); }
+
+/* ---------- open envelope ---------- */
+function openCard(){
+  const cover = $('#cover');
+  if (cover.classList.contains('opened')) return;
+  cover.classList.add('opened');
+  if (CONFIG.music) audio.play().then(() => musicBtn.classList.add('playing')).catch(()=>{});
+  setTimeout(() => {
+    document.body.classList.remove('locked');
+    $('#main').classList.add('show');
+    observeReveals(); loadMaps($('#loc'));
+  }, 700);
+}
+$('#env').addEventListener('click', openCard);
+$('#regBtn').addEventListener('click', () => { $('#rsvp').hidden = false; $('#rsvp').scrollIntoView({ behavior: 'smooth' }); });
+
+/* ---------- RSVP wizard ---------- */
+const form = $('#form');
+let step = 1;
+const counts = { guests: 1, stayPeople: 1, stayRooms: 1 };
+const limits = { guests: [1, 20], stayPeople: [1, 20], stayRooms: [1, 10] };
+
+const fNameEl = $('#fName');
+function showStep(n, scroll = true){
+  step = n;
+  $$('.step', form).forEach(s => s.classList.toggle('active', +s.dataset.step === n));
+  $$('.steps i', form).forEach((d, i) => { d.classList.toggle('on', i + 1 === n); d.classList.toggle('done', i + 1 < n); });
+  if (scroll) $('#rsvp').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function val(name){ return (form.querySelector(`[name="${name}"]:checked`) || {}).value || ''; }
+
+form.addEventListener('change', e => {
+  if (e.target.name === 'attending') {
+    $('#attendBox').classList.toggle('show', val('attending') === 'yes');
+    if (val('attending') === 'yes') loadMaps($('#attendBox'));
+    $('#err1').textContent = '';
+  }
+  if (e.target.name === 'stay') {
+    $('#stayBox').classList.toggle('show', val('stay') === 'yes');
+    if (val('stay') === 'yes' && counts.stayPeople === 1) setCount('stayPeople', counts.guests);
+    $('#err2').textContent = '';
+  }
+});
+function setCount(k, v){
+  const [lo, hi] = limits[k]; counts[k] = Math.min(hi, Math.max(lo, v)); $('#' + k).textContent = counts[k];
+}
+form.addEventListener('click', e => {
+  const b = e.target.closest('[data-step-for]');
+  if (b) setCount(b.dataset.stepFor, counts[b.dataset.stepFor] + +b.dataset.d);
+  if (e.target.closest('[data-next]')) next();
+  if (e.target.closest('[data-back]')) showStep(step === 3 && val('attending') === 'no' ? 1 : step - 1);
+});
+function next(){
+  if (step === 1) {
+    if (!fNameEl.value.trim()) { $('#err1').textContent = 'กรุณากรอกชื่อของคุณ'; fNameEl.focus(); return; }
+    if (!val('attending')) { $('#err1').textContent = 'กรุณาเลือกว่าสะดวกมาร่วมงานหรือไม่'; return; }
+    $('#err1').textContent = '';
+    // สะดวก → ไปขั้นตอนจองที่พัก / ไม่สะดวก → ไปขั้นตอนอวยพร
+    showStep(val('attending') === 'yes' ? 2 : 3);
+  } else if (step === 2) {
+    if (!val('stay')) { $('#err2').textContent = 'กรุณาเลือกตัวเลือกที่พัก'; return; }
+    if (val('stay') === 'yes' && !$$('[name=nights]:checked', form).length) { $('#err2').textContent = 'กรุณาเลือกคืนที่ต้องการเข้าพัก'; return; }
+    $('#err2').textContent = '';
+    showStep(3);
+  }
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (step !== 3) { next(); return; }
+  const attending = val('attending') === 'yes';
+  const stay = attending && val('stay') === 'yes';
+  const data = {
+    timestamp: new Date().toISOString(),
+    linkGuest: guestName,
+    name: fNameEl.value.trim(),
+    phone: attending ? form.phone.value.trim() : '',
+    attending: attending ? 'มาร่วมงาน' : 'ไม่สะดวก',
+    guests: attending ? counts.guests : 0,
+    accommodation: attending ? (stay ? 'ให้จองให้' : 'ไม่ต้องจอง') : '-',
+    stayPeople: stay ? counts.stayPeople : 0,
+    stayRooms: stay ? counts.stayRooms : 0,
+    nights: stay ? $$('[name=nights]:checked', form).map(c => c.value).join(', ') : '',
+    stayNote: stay ? form.stayNote.value.trim() : '',
+    wish: form.wish.value.trim(),
+    gifted: form.gifted.checked ? 'ใช่' : '',
+  };
+  const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = 'กำลังส่ง...';
+  try {
+    if (CONFIG.sheetEndpoint) {
+      await fetch(CONFIG.sheetEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+    }
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch(_){}
+    showThanks(data);
+  } catch (err) {
+    $('#err3').textContent = 'ส่งไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง';
+  } finally { btn.disabled = false; btn.textContent = 'ส่งคำตอบ'; }
+});
+
+/* ---------- thank you page ---------- */
+function showThanks(d){
+  $('#main').style.display = 'none';
+  $('#thanks').classList.add('show');
+  const first = d.name.split(/\s+/)[0];
+  $('#thanksMsg').innerHTML = d.attending === 'มาร่วมงาน'
+    ? `ขอบคุณ <b>${escapeHTML(first)}</b> ที่ตอบรับมาร่วมงาน<br>แล้วพบกันวันที่ 14 มีนาคม 2570`
+    : `ขอบคุณ <b>${escapeHTML(first)}</b> สำหรับคำอวยพรและความปรารถนาดี<br>แม้ไม่ได้มาร่วมงาน แต่ใจเราอยู่ใกล้กันเสมอ`;
+  loadMaps($('#thanks'));
+  $$('#thanks .reveal').forEach(el => el.classList.add('in'));
+  window.scrollTo({ top: 0 });
+}
+function escapeHTML(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+$('#editBtn').onclick = () => {
+  $('#thanks').classList.remove('show');
+  $('#main').style.display = '';
+  $('#rsvp').hidden = false; loadMaps($('#loc'));
+  showStep(1, false);
+  observeReveals();
+  setTimeout(() => $('#rsvp').scrollIntoView(), 50);
+};
+
+/* ---------- init ---------- */
+showStep(1, false); window.scrollTo(0,0);
+// แขกที่เคยตอบแล้ว: เปิดซองแล้วไปหน้าขอบคุณทันที
+let saved = null; try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch(_){}
+if (saved) {
+  $('#cover').classList.add('opened'); document.body.classList.remove('locked');
+  $('#main').classList.add('show'); observeReveals();
+  fNameEl.value = saved.name || fNameEl.value;
+  showThanks(saved);
+}
+</script>
+</body>
+</html>
