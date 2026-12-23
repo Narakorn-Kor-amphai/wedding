@@ -25,7 +25,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 [hidden]{display:none!important}
 b{font-weight:500}
 .wrap{max-width:520px;margin:0 auto;position:relative;background:#fff;overflow:hidden}
-.title{font:400 clamp(38px,11.5vw,58px)/1.1 var(--title);text-align:center;text-transform:uppercase}
+.title{font:400 clamp(44px,17vw,88px)/1.05 var(--title);text-align:center;text-transform:uppercase}
 
 /* ปก */
 .cover{position:fixed;inset:0;z-index:50;background:#e2e1e2;display:flex;justify-content:center;overflow:hidden;transition:opacity .9s ease .5s,visibility 0s 1.4s}
@@ -63,22 +63,22 @@ main.show{opacity:1}
 .pola img{position:absolute;left:5%;top:5.5%;width:90%;height:78%;object-fit:cover}
 .pola.l{left:15.9%;top:71.8%;width:33.3%;aspect-ratio:393/456;transform:rotate(-10.7deg)}
 .pola.r{left:54.9%;top:66.1%;width:31.3%;aspect-ratio:370/436;transform:rotate(15.2deg)}
-.pavilion{width:38%;margin:-2% auto 0;position:relative;left:3.6%;mix-blend-mode:multiply}
+.pavilion{width:29%;margin:-1% auto 0;position:relative;left:3.6%;mix-blend-mode:multiply}
 .count{text-align:center;padding:34px 10px 48px}
-.cd{font:500 clamp(43px,13.6vw,72px)/1 "Chakra Petch",sans-serif;color:var(--taupe);-webkit-text-stroke:.6px #7d776f;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cd{font:500 clamp(43px,15vw,78px)/1 "Chakra Petch",sans-serif;color:var(--taupe);-webkit-text-stroke:.6px #7d776f;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cd-l{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;max-width:400px;margin:8px auto 0;font-size:14px;color:var(--soft)}
 .band img{aspect-ratio:1181/1150;object-fit:cover}
 .sched{text-align:center;padding:60px 20px 30px}
 .sched ol{list-style:none;margin-top:34px}
 .sched li{margin-bottom:46px;font-size:21px;line-height:1.5}
-.sched li img{width:auto;height:180px;margin:0 auto 14px;max-width:86%;object-fit:contain}
+.sched li img{width:var(--w);margin:0 auto 14px}
 .theme{padding:20px 16px 56px;text-align:center}
 .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 20px;margin-top:30px}
 .dots li{list-style:none;width:27%;font-size:16px}
 .dots i{display:block;aspect-ratio:1;border-radius:50%;margin-bottom:8px}
-.gal{display:grid;grid-template-columns:39fr 59fr;grid-template-rows:1fr 1fr;gap:8px;padding:0 8px;aspect-ratio:1181/1070}
-.gal figure{min-width:0;min-height:0;overflow:hidden}
-.gal figure:last-child{grid-area:1/2/3/3}
+.gal{display:grid;gap:12px;padding:0 4%}
+.gal figure{min-width:0;min-height:0;overflow:hidden;aspect-ratio:299/330}
+.gal figure:last-child{aspect-ratio:2/3}
 .gal img{height:100%;object-fit:cover}
 .loc{text-align:center;padding:64px 18px 56px}
 .loc address{font-style:normal;margin:14px 0 20px}
@@ -140,6 +140,38 @@ textarea{min-height:120px;resize:vertical}
 .music.show{display:grid}.music.playing svg{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:99px;font-size:16px;opacity:0;transition:opacity .3s;z-index:80;pointer-events:none}
 .toast.show{opacity:1}
+/* กำหนดการแบบย่อในหน้าขอบคุณ */
+.thanks .title{font-size:clamp(38px,11.5vw,54px)}
+.thanks .top{padding-top:52px}
+.mini{padding:34px 24px 44px}
+.mini h2{font-weight:400;font-size:21px;text-align:center;line-height:1.5}
+.mini ol{list-style:none;margin-top:12px}
+.mini li{display:grid;grid-template-columns:52px 74px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);line-height:1.35}
+.mini li:last-child{border-bottom:1px solid var(--line)}
+.mini img{height:44px;object-fit:contain}
+.mini time{color:var(--wine);font-weight:400}
+.mini .wide{grid-column:2/4}
+
+/* จอคอม: เต็มกว้างตามสัดส่วนหน้าเดสก์ท็อปใน Canva */
+@media (min-width:800px){
+  main.wrap{max-width:1280px;font-size:20px}
+  .cal{padding:60px 7% 50px}
+  .cal header span:first-child{font-size:110px}.cal header span:last-child{font-size:76px}
+  .cal th{font-size:34px}.cal td{font-size:48px;height:104px}
+  .invite{padding-top:90px}.invite .guest{font-size:38px}.names{font-size:26px}.names i{font-size:36px}
+  .pavilion{width:24%}
+  .cd{font-size:min(13vw,166px)}.cd-l{max-width:none;width:min(66vw,850px);font-size:18px}
+  .sched li{font-size:28px}.sched li img{width:calc(var(--w)*.38)}
+  .dots{gap:3%;padding:0 4%}.dots li{width:17%;font-size:19px}
+  .gal{grid-template-columns:39fr 59fr;grid-template-rows:1fr 1fr;gap:1%;padding:0 1%;aspect-ratio:1181/1060}
+  .gal figure,.gal figure:last-child{aspect-ratio:auto}.gal figure:last-child{grid-area:1/2/3/3}
+  .loc .map{height:460px}
+  .quote{max-width:900px;margin:auto;font-size:26px}
+  .garden{aspect-ratio:1181/899}.garden>img{width:100%;left:0;transform:none}
+  .garden .btn{left:51.6%;width:27.5%;top:6.4%;height:9.6%;font-size:min(1.7vw,22px)}
+  .rsvp{max-width:560px;margin:auto}
+  .ending p{font-size:46px;max-width:980px;margin:auto}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
@@ -176,8 +208,8 @@ textarea{min-height:120px;resize:vertical}
 
   <section class="scene reveal">
     <img src="images/design/scene.jpg" width="1181" height="1225" loading="lazy" alt="">
-    <figure class="pola l"><img data-slot="small" loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
-    <figure class="pola r"><img data-slot="small" loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
+    <figure class="pola l"><img data-slot loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
+    <figure class="pola r"><img data-slot loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
   </section>
   <img class="pavilion reveal" src="images/design/pavilion.jpg" width="280" height="444" loading="lazy" alt="">
 
@@ -186,7 +218,7 @@ textarea{min-height:120px;resize:vertical}
     <div class="cd-l" id="cdNote"><span>วัน</span><span>ชั่วโมง</span><span>นาที</span><span>วินาที</span></div>
   </section>
 
-  <figure class="band"><img data-slot="big" loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
+  <figure class="band"><img data-slot loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
 
   <section class="sched">
     <h2 class="title">Wedding Day Timeline</h2>
@@ -199,9 +231,9 @@ textarea{min-height:120px;resize:vertical}
   </section>
 
   <section class="gal">
-    <figure><img data-slot="small" loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
-    <figure><img data-slot="small" loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
-    <figure><img data-slot="big" loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
+    <figure><img data-slot loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
+    <figure><img data-slot loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
+    <figure><img data-slot loading="lazy" alt="ภาพคู่บ่าวสาว"></figure>
   </section>
 
   <section class="loc" id="loc">
@@ -305,10 +337,9 @@ textarea{min-height:120px;resize:vertical}
     <p id="thanksMsg"></p>
     <p class="names">นางสาวกริญญา ภูมิกระจาย (นิ่ม)<i>&amp;</i>นายนรากร กออำไพ (แบงค์)</p>
   </div>
-  <section class="sched">
-    <h2 class="title">Wedding Day Timeline</h2>
-    <p style="margin-top:12px">วันอาทิตย์ที่ 14 มีนาคม 2570</p>
-    <ol class="js-schedule"></ol>
+  <section class="mini">
+    <h2>วันอาทิตย์ที่ 14 มีนาคม 2570</h2>
+    <ol id="mini"></ol>
   </section>
   <section class="loc" style="padding-top:0">
     <h2 class="title">Location</h2>
@@ -334,16 +365,16 @@ const CONFIG = {
   mapShortLink: 'https://maps.app.goo.gl/B1wSruSPPrEE1PZ6A',
 
   schedule: [
-    { time: '08.00 น.', title: 'แห่ขันหมาก',         img: 'images/design/tl-khanmak.jpg' },
-    { time: '09.00 น.', title: 'พิธีบายศรี',          img: 'images/design/tl-baisri.jpg' },
-    { time: '09.30 น.', title: 'พิธีผูกข้อไม้ข้อมือ',     img: 'images/design/tl-tie.jpg' },
-    { time: '',         title: 'รับประทานอาหาร (โต๊ะจีน)', img: 'images/design/tl-dinner.jpg' },
+    { time: '08.00 น.', title: 'แห่ขันหมาก',         img: 'images/design/tl-khanmak.jpg', width: 56 },
+    { time: '09.00 น.', title: 'พิธีบายศรี',          img: 'images/design/tl-baisri.jpg', width: 69 },
+    { time: '09.30 น.', title: 'พิธีผูกข้อไม้ข้อมือ',     img: 'images/design/tl-tie.jpg', width: 91 },
+    { time: '',         title: 'รับประทานอาหาร (โต๊ะจีน)', img: 'images/design/tl-dinner.jpg', width: 73 },
   ],
 
   theme: ['#E8B7C8', '#BFD7EA', '#CFC7E8', '#C9D6C1', '#E8D397'],
 
   // รูปที่ใช้สุ่ม: การ์ดหยิบไป 6 รูปต่อแขก 1 คน
-  // focus = ตำแหน่งใบหน้า, small = ไฟล์เล็ก ใช้เฉพาะช่องเล็ก
+  // focus = ตำแหน่งใบหน้าในรูป
   photos: [
     { src: 'images/photo1.jpg', focus: '55% 22%' },
     { src: 'images/photo2.jpg', focus: '50% 28%' },
@@ -351,10 +382,10 @@ const CONFIG = {
     { src: 'images/photo4.jpg', focus: '50% 42%' },
     { src: 'images/photo5.jpg', focus: '50% 40%' },
     { src: 'images/photo6.jpg', focus: '50% 78%' },
-    { src: 'images/design/g-sit.jpg',   focus: '50% 78%' },
-    { src: 'images/design/g-hug.jpg',   focus: '45% 40%', small: true },
-    { src: 'images/design/g-hands.jpg', focus: '42% 30%', small: true },
-    { src: 'images/design/g-cake.jpg',  focus: '55% 40%', small: true },
+    { src: 'images/design/g-sit.jpg',   focus: '50% 75%' },
+    { src: 'images/design/g-hug.jpg',   focus: '50% 45%' },
+    { src: 'images/design/g-hands.jpg', focus: '50% 25%' },
+    { src: 'images/design/g-cake.jpg',  focus: '50% 60%' },
   ],
 
   gift: { qrImage: 'images/qr.jpg' },
@@ -383,11 +414,7 @@ function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a
 const rand = mulberry32(guestName ? hashStr(guestName) : (Math.random()*2**32)>>>0);
 const pool = CONFIG.photos.slice();
 for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-// ช่องใหญ่เลือกก่อนจากไฟล์ใหญ่ แล้วช่องเล็กใช้รูปที่เหลือ จึงไม่มีรูปซ้ำ
-['big', 'small'].forEach(size => $$(`img[data-slot=${size}]`).forEach(img => {
-  const p = pool.splice(size === 'big' ? pool.findIndex(x => !x.small) : 0, 1)[0];
-  img.src = p.src; img.style.objectPosition = p.focus;
-}));
+$$('img[data-slot]').forEach((img, i) => { const p = pool[i % pool.length]; img.src = p.src; img.style.objectPosition = p.focus; });
 
 /* ---------- ปฏิทินมีนาคม 2027 (วันที่ 1 ตรงกับวันจันทร์) ---------- */
 $('#calBody').innerHTML = [0, 1, 2, 3, 4].map(w => '<tr>' + [1, 2, 3, 4, 5, 6, 7].map(d => {
@@ -413,8 +440,9 @@ function loadMaps(scope){ $$('.js-mapframe', scope).forEach(f => { if (!f.src &&
 })();
 
 /* ---------- schedule ---------- */
-const schedHTML = CONFIG.schedule.map(e => `<li class="reveal"><img src="${e.img}" alt="" loading="lazy">${e.time ? e.time + '<br>' : ''}${e.title}</li>`).join('');
+const schedHTML = CONFIG.schedule.map(e => `<li class="reveal" style="--w:${e.width}%"><img src="${e.img}" alt="" loading="lazy">${e.time ? e.time + '<br>' : ''}${e.title}</li>`).join('');
 $$('.js-schedule').forEach(el => el.innerHTML = schedHTML);
+$('#mini').innerHTML = CONFIG.schedule.map(e => `<li><img src="${e.img}" alt="">${e.time ? `<time>${e.time}</time><span>${e.title}</span>` : `<span class="wide">${e.title}</span>`}</li>`).join('');
 
 /* ---------- countdown ---------- */
 const target = new Date(CONFIG.eventStart).getTime();
@@ -535,12 +563,13 @@ form.addEventListener('submit', async e => {
   const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = 'กำลังส่ง...';
   try {
     if (CONFIG.sheetEndpoint) {
-      await fetch(CONFIG.sheetEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+      const res = await fetch(CONFIG.sheetEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+      if ((await res.text()).trim() !== 'ok') throw new Error('sheet');   // ชีตตอบ ok เมื่อบันทึกแล้วเท่านั้น
     }
     try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch(_){}
     showThanks(data);
   } catch (err) {
-    $('#err3').textContent = 'ส่งไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง';
+    $('#err3').textContent = 'ยังส่งไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ตแล้วกดส่งอีกครั้ง';
   } finally { btn.disabled = false; btn.textContent = 'ส่งคำตอบ'; }
 });
 
@@ -554,7 +583,8 @@ function showThanks(d){
     : `ขอบคุณ <b>${escapeHTML(first)}</b> สำหรับคำอวยพรและความปรารถนาดี<br>แม้ไม่ได้มาร่วมงาน แต่ใจเราอยู่ใกล้กันเสมอ`;
   loadMaps($('#thanks'));
   $$('#thanks .reveal').forEach(el => el.classList.add('in'));
-  window.scrollTo({ top: 0 });
+  const toTop = () => window.scrollTo({ top: 0, behavior: 'instant' });
+  toTop(); setTimeout(toTop, 80);
 }
 function escapeHTML(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 $('#editBtn').onclick = () => {
