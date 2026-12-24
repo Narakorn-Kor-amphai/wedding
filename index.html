@@ -155,6 +155,11 @@ textarea{min-height:120px;resize:vertical}
 .edit{display:block;margin:26px auto 0;padding:10px;color:var(--soft);font-size:16px;text-decoration:underline;text-underline-offset:4px}
 
 .music{position:fixed;right:14px;bottom:16px;z-index:70;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2);display:none;place-items:center;color:var(--wine)}
+.song{padding:calc(var(--u)*5) 0 calc(var(--u)*7);text-align:center}
+.song .vid{width:calc(var(--u)*86);min-height:200px;aspect-ratio:16/9;margin:0 auto;border-radius:14px;overflow:hidden;background:#e9e6e2}
+.song iframe{display:block;width:100%;height:100%;min-height:200px;border:0}
+.song p{margin-top:10px;font-size:15px;color:var(--soft)}
+.cover:not(.opened)~.music{display:none}
 .music.show{display:grid}.music.playing svg{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:99px;font-size:16px;opacity:0;transition:opacity .3s;z-index:80;pointer-events:none}
 .toast.show{opacity:1}
@@ -198,7 +203,6 @@ textarea{min-height:120px;resize:vertical}
 </div>
 
 <button class="music" id="music" aria-label="เปิด/ปิดเพลง"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
-<audio id="audio" loop preload="none"></audio>
 <div class="toast" id="toast" role="status"></div>
 
 <main id="main" class="wrap">
@@ -207,6 +211,11 @@ textarea{min-height:120px;resize:vertical}
   <section class="cal">
     <img class="heart" src="images/design/heart.png" width="242" height="233" alt="">
     <img class="grid" src="images/design/t-cal-d.png" width="1237" height="880" alt="ปฏิทินเดือนมีนาคม 2027 วันแต่งงานคือวันอาทิตย์ที่ 14">
+  </section>
+
+  <section class="song" id="song" hidden>
+    <div class="vid"><div id="yt"></div></div>
+    <p>ชีวิตคืออะไร? · THE TOYS</p>
   </section>
 
   <section class="scene">
@@ -394,7 +403,7 @@ const CONFIG = {
   ],
 
   gift: { qrImage: 'images/qr.jpg' },
-  music: '',   // ไฟล์เพลง เช่น 'music/song.mp3'
+  song: 'CViaEbGKVqw',   // เพลงจาก YouTube (รหัสหลัง v=) ชีวิตคืออะไร? - THE TOYS, MV ทางการ; เว้นว่าง = ไม่มีเพลง
 };
 /* ============================================================ */
 
@@ -463,9 +472,44 @@ $('.js-qr-dl').href = CONFIG.gift.qrImage;
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200); }
 
 /* ---------- music ---------- */
-const audio = $('#audio'), musicBtn = $('#music');
-if (CONFIG.music) { audio.src = CONFIG.music; musicBtn.classList.add('show'); }
-musicBtn.onclick = () => { if (audio.paused) { audio.play(); musicBtn.classList.add('playing'); } else { audio.pause(); musicBtn.classList.remove('playing'); } };
+// เล่นผ่านตัวเล่น YouTube ที่อยู่ในการ์ด เริ่มเมื่อแขกแตะเปิดซอง
+const musicBtn = $('#music');
+let yt = null, ytReady = false, wantSong = false;
+const songPlaying = () => ytReady && [1, 3].includes(yt.getPlayerState());
+function startSong(){
+  wantSong = true;
+  if (!ytReady) return;
+  yt.playVideo();
+  clearTimeout(startSong.t);
+  // บางเครื่อง (เช่น iPhone) ไม่ยอมให้เริ่มเพลงเอง
+  startSong.t = setTimeout(() => { if (wantSong && !songPlaying()) { wantSong = false; toast('แตะปุ่มโน้ตเพื่อเปิดเพลง'); } }, 4000);
+}
+function stopSong(){ wantSong = false; clearTimeout(startSong.t); if (ytReady) yt.pauseVideo(); }
+if (CONFIG.song) {
+  $('#song').hidden = false;
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player('yt', {
+      videoId: CONFIG.song, width: '100%', height: '100%',
+      playerVars: { playsinline: 1, rel: 0 },
+      events: {
+        onReady: () => { ytReady = true; if ($('#main').style.display !== 'none') musicBtn.classList.add('show'); if (wantSong) startSong(); },
+        onStateChange: e => {
+          musicBtn.classList.toggle('playing', e.data === 1);
+          if (e.data === 1) { wantSong = false; clearTimeout(startSong.t); }
+          if (e.data === 0) { yt.seekTo(0); yt.playVideo(); }
+        },
+        onError: () => { $('#song').hidden = true; musicBtn.classList.remove('show'); },
+      },
+    });
+  };
+  const api = document.createElement('script'); api.src = 'https://www.youtube.com/iframe_api'; document.head.append(api);
+}
+musicBtn.onclick = () => {
+  if (songPlaying()) return stopSong();
+  yt.playVideo();
+  // ถ้ายังไม่ดัง ให้พาไปกดเล่นที่ตัววิดีโอ
+  setTimeout(() => { if (!songPlaying()) $('#song').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 2000);
+};
 
 /* ---------- scroll reveal ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08, rootMargin: '0px 0px -10% 0px' });
@@ -480,7 +524,7 @@ function openCard(){
   const cover = $('#cover');
   if (cover.classList.contains('opened')) return;
   cover.classList.add('opened');
-  if (CONFIG.music) audio.play().then(() => musicBtn.classList.add('playing')).catch(()=>{});
+  if (CONFIG.song) startSong();
   setTimeout(() => {
     document.body.classList.remove('locked');
     $('#main').classList.add('show');
@@ -576,7 +620,7 @@ form.addEventListener('submit', async e => {
 
 /* ---------- thank you page ---------- */
 function showThanks(d){
-  $('#main').style.display = 'none';
+  $('#main').style.display = 'none'; stopSong(); musicBtn.classList.remove('show');
   $('#thanks').classList.add('show');
   const first = d.name.split(/\s+/)[0];
   $('#thanksMsg').innerHTML = d.attending === 'มาร่วมงาน'
@@ -590,7 +634,7 @@ function showThanks(d){
 function escapeHTML(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 $('#editBtn').onclick = () => {
   $('#thanks').classList.remove('show');
-  $('#main').style.display = '';
+  $('#main').style.display = ''; if (ytReady) musicBtn.classList.add('show');
   $('#rsvp').hidden = false; loadMaps($('#loc'));
   showStep(1, false);
   observeReveals();
