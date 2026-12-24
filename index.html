@@ -118,7 +118,7 @@ main.show{opacity:1}
 .step{display:none}.step.active{display:block}
 .step h3{font-weight:400;font-size:25px;text-align:center;line-height:1.4}
 .muted{text-align:center;color:var(--soft);font-size:16px;margin-bottom:14px}
-label.f{display:block;font-weight:400;font-size:16px;margin:20px 0 7px}
+label.f,p.f{display:block;font-weight:400;font-size:16px;margin:20px 0 7px}
 input[type=text],input[type=tel],textarea{width:100%;font:inherit;color:var(--ink);padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
 textarea{min-height:120px;resize:vertical}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -141,7 +141,13 @@ textarea{min-height:120px;resize:vertical}
 .gift{margin-top:24px;text-align:center;padding:22px 16px;border-radius:10px;background:var(--cream)}
 .gift h4{font-weight:400;font-size:21px}
 .gift .js-qr{max-width:280px;margin:12px auto;border-radius:12px}
-.gift .choices{margin-top:14px}.gift .choice span{min-height:52px;background:#fff}.gift .choice input:checked+span{background:var(--wine)}
+.slip{margin-top:10px;position:relative}
+.slip input{position:absolute;width:1px;height:1px;opacity:0}
+.slip-add{display:block;padding:13px;border:1px dashed var(--taupe);border-radius:10px;background:#fff;cursor:pointer}
+.slip input:focus-visible+.slip-add{outline:2px solid var(--wine);outline-offset:3px}
+.slip-has{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left}
+.slip-has img{width:44px;height:56px;object-fit:cover;border-radius:6px}.slip-has span{flex:1}
+.slip-has button{padding:8px;color:var(--wine);text-decoration:underline;text-underline-offset:4px}
 .gift .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 
 /* ปิดท้าย */
@@ -271,6 +277,11 @@ textarea{min-height:120px;resize:vertical}
         <p class="muted">รบกวนตอบกลับภายใน 25 มกราคม 2570</p>
         <label class="f" for="fName">ชื่อของคุณ</label>
         <input type="text" id="fName" name="name" autocomplete="name" placeholder="ชื่อ - นามสกุล / ชื่อเล่น">
+        <p class="f" id="sideLabel">คุณเป็นแขกฝั่งไหน</p>
+        <div class="choices" role="radiogroup" aria-labelledby="sideLabel">
+          <label class="choice"><input type="radio" name="side" value="bride"><span>ฝั่งเจ้าสาว</span></label>
+          <label class="choice"><input type="radio" name="side" value="groom"><span>ฝั่งเจ้าบ่าว</span></label>
+        </div>
         <label class="f">การเข้าร่วม</label>
         <div class="choices">
           <label class="choice"><input type="radio" name="attending" value="yes"><span>สะดวกมาร่วมงาน</span></label>
@@ -325,15 +336,15 @@ textarea{min-height:120px;resize:vertical}
         <textarea id="fWish" name="wish" placeholder="ขอให้รักกันตลอดไป..."></textarea>
         <div class="gift">
           <h4>ร่วมแสดงความยินดี</h4>
-          <p>เลือกฝั่งเพื่อแสดง QR (ไม่บังคับ)</p>
-          <div class="choices" role="radiogroup" aria-label="เลือกฝั่งที่ต้องการร่วมแสดงความยินดี">
-            <label class="choice"><input type="radio" name="side" value="bride"><span>ฝั่งเจ้าสาว</span></label>
-            <label class="choice"><input type="radio" name="side" value="groom"><span>ฝั่งเจ้าบ่าว</span></label>
-          </div>
-          <div class="reveal-box" id="qrBox">
-            <img class="js-qr" width="900" height="1080" alt="">
-            <div class="row"><a class="btn soft js-qr-dl">บันทึก QR</a></div>
-            <label class="check"><input type="checkbox" name="gifted" value="yes"> ร่วมแสดงความยินดีแล้ว</label>
+          <p>สแกน QR เพื่อร่วมยินดีกับบ่าวสาว (ไม่บังคับ)</p>
+          <img class="js-qr" width="900" height="1080" alt="">
+          <div class="row"><a class="btn soft js-qr-dl">บันทึก QR</a></div>
+          <label class="check"><input type="checkbox" name="gifted" value="yes"> ร่วมแสดงความยินดีแล้ว</label>
+          <div class="slip" id="slipBox" hidden>
+            <input type="file" id="fSlip" accept="image/*">
+            <label class="slip-add" for="fSlip">แนบสลิป (ไม่จำเป็น)</label>
+            <div class="slip-has" id="slipHas" hidden><img id="slipImg" alt="สลิปที่แนบ"><span>แนบสลิปแล้ว</span><button type="button" id="slipDel">ลบออก</button></div>
+            <p class="err" id="errSlip" role="alert"></p>
           </div>
         </div>
         <p class="err" id="err3"></p>
@@ -477,8 +488,36 @@ function showQR(side){
   const g = CONFIG.gift[side], img = $('.js-qr'), dl = $('.js-qr-dl');
   img.src = g.qr; img.alt = `QR พร้อมเพย์ ${g.label} ${g.name}`;
   dl.href = g.qr; dl.download = `QR-${side}.png`;
-  $('#qrBox').classList.add('show');
 }
+
+/* ---------- แนบสลิป ---------- */
+// ช่องแนบสลิปจะโผล่เองเมื่อสคริปต์ในชีตเป็นรุ่นที่รับสลิปได้
+let slip = '', slipReady = null;
+function checkSlip(){
+  return slipReady ||= CONFIG.sheetEndpoint
+    ? fetch(CONFIG.sheetEndpoint).then(r => r.text()).then(t => t.trim() === 'slip-v1').catch(() => false).then(ok => { $('#slipBox').hidden = !ok; return ok; })
+    : Promise.resolve(false);
+}
+function setSlip(src){
+  slip = src; $('#fSlip').value = '';
+  $('#slipHas').hidden = !src; $('.slip-add').hidden = !!src;
+  if (src) { $('#slipImg').src = src; $('#form').gifted.checked = true; } else $('#slipImg').removeAttribute('src');
+}
+$('#fSlip').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $('#errSlip').textContent = '';
+  const url = URL.createObjectURL(f);
+  try {
+    // ย่อรูปในเครื่องแขกก่อนส่ง
+    const img = new Image(); img.src = url; await img.decode();
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    setSlip(c.toDataURL('image/jpeg', .82));
+  } catch (_) { setSlip(''); $('#errSlip').textContent = 'เปิดรูปนี้ไม่ได้ กรุณาเลือกรูปภาพอื่น เช่น JPG หรือ PNG'; }
+  finally { URL.revokeObjectURL(url); }
+};
+$('#slipDel').onclick = () => setSlip('');
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200); }
 
 /* ---------- music ---------- */
@@ -516,7 +555,7 @@ function openCard(){
   }, 700);
 }
 $('#cover').addEventListener('click', openCard);
-$('#regBtn').addEventListener('click', () => { $('#rsvp').hidden = false; $('#rsvp').scrollIntoView({ behavior: 'smooth' }); });
+$('#regBtn').addEventListener('click', () => { checkSlip(); $('#rsvp').hidden = false; $('#rsvp').scrollIntoView({ behavior: 'smooth' }); });
 
 /* ---------- RSVP wizard ---------- */
 const form = $('#form');
@@ -539,7 +578,7 @@ form.addEventListener('change', e => {
     if (val('attending') === 'yes') loadMaps($('#attendBox'));
     $('#err1').textContent = '';
   }
-  if (e.target.name === 'side') showQR(e.target.value);
+  if (e.target.name === 'side') { showQR(e.target.value); $('#err1').textContent = ''; }
   if (e.target.name === 'stay') {
     $('#stayBox').classList.toggle('show', val('stay') === 'yes');
     if (val('stay') === 'yes' && counts.stayPeople === 1) setCount('stayPeople', counts.guests);
@@ -558,6 +597,7 @@ form.addEventListener('click', e => {
 function next(){
   if (step === 1) {
     if (!fNameEl.value.trim()) { $('#err1').textContent = 'กรุณากรอกชื่อของคุณ'; fNameEl.focus(); return; }
+    if (!val('side')) { $('#err1').textContent = 'กรุณาเลือกว่าเป็นแขกฝั่งไหน'; return; }
     if (!val('attending')) { $('#err1').textContent = 'กรุณาเลือกว่าสะดวกมาร่วมงานหรือไม่'; return; }
     $('#err1').textContent = '';
     // สะดวก → ไปขั้นตอนจองที่พัก / ไม่สะดวก → ไปขั้นตอนอวยพร
@@ -588,16 +628,24 @@ form.addEventListener('submit', async e => {
     nights: stay ? $$('[name=nights]:checked', form).map(c => c.value).join(', ') : '',
     stayNote: stay ? form.stayNote.value.trim() : '',
     wish: form.wish.value.trim(),
-    gifted: form.gifted.checked ? `ใช่ (${CONFIG.gift[val('side')].label})` : '',
+    gifted: form.gifted.checked ? 'ใช่' : '',
+    side: CONFIG.gift[val('side')].label,
   };
   const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = 'กำลังส่ง...';
+  let slipFailed = false;
   try {
     if (CONFIG.sheetEndpoint) {
-      const res = await fetch(CONFIG.sheetEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
-      if ((await res.text()).trim() !== 'ok') throw new Error('sheet');   // ชีตตอบ ok เมื่อบันทึกแล้วเท่านั้น
+      const canSlip = await checkSlip();
+      // สคริปต์รุ่นเก่าไม่มีคอลัมน์ฝั่ง จึงฝากไว้ในช่องการเข้าร่วม
+      const body = canSlip ? { ...data, slip } : { ...data, attending: `${data.attending} (${data.side})` };
+      const res = await fetch(CONFIG.sheetEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+      const reply = (await res.text()).trim();
+      if (reply !== 'ok' && reply !== 'ok slip') throw new Error('sheet');
+      slipFailed = !!body.slip && reply !== 'ok slip';   // ชีตตอบ ok เมื่อบันทึกแล้วเท่านั้น
     }
     try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch(_){}
     showThanks(data);
+    if (slipFailed) $('#thanksMsg').insertAdjacentHTML('beforeend', '<br><small>บันทึกคำตอบแล้ว แต่แนบสลิปไม่สำเร็จ ส่งให้บ่าวสาวทางแชตได้เลย</small>');
   } catch (err) {
     $('#err3').textContent = 'ยังส่งไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ตแล้วกดส่งอีกครั้ง';
   } finally { btn.disabled = false; btn.textContent = 'ส่งคำตอบ'; }
