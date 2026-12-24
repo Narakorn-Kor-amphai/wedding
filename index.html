@@ -144,8 +144,8 @@ textarea{min-height:120px;resize:vertical}
 .gift .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 
 /* ปิดท้าย */
-.ending{background:#dfdfdf;margin-top:calc(var(--u)*1.5);padding-top:calc(var(--u)*10.5);text-align:center}
-.ending>img{margin-top:8px;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+.ending{position:relative;overflow:hidden;background:#dfdfdf;margin-top:calc(var(--u)*1.5);text-align:center}
+.ending .head{position:absolute;left:0;top:calc(var(--u)*18.2);z-index:1}
 
 /* ขอบคุณ */
 .thanks{display:none;min-height:100svh}.thanks.show{display:block}
@@ -339,7 +339,7 @@ textarea{min-height:120px;resize:vertical}
 
   <section class="ending">
     <img class="head reveal" src="images/design/t-ending-d.png" width="1237" height="335" loading="lazy" alt="On our special day we warmly invite you to share one of the most meaningful moments of our lives">
-    <img class="reveal" style="--ty:0px;--s:1.07" src="images/design/ending.jpg" width="1142" height="1013" loading="lazy" alt="นรากรและกริญญาถือป้าย MR และ MRS">
+    <img class="reveal" style="--ty:0px;--s:1.07" src="images/design/ending-full.jpg" width="1365" height="2048" loading="lazy" alt="นรากรและกริญญาถือป้าย MR และ MRS">
   </section>
 </main>
 
