@@ -141,6 +141,7 @@ textarea{min-height:120px;resize:vertical}
 .gift{margin-top:24px;text-align:center;padding:22px 16px;border-radius:10px;background:var(--cream)}
 .gift h4{font-weight:400;font-size:21px}
 .gift .js-qr{max-width:280px;margin:12px auto;border-radius:12px}
+.gift .choices{margin-top:14px}.gift .choice span{min-height:52px;background:#fff}.gift .choice input:checked+span{background:var(--wine)}
 .gift .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
 
 /* ปิดท้าย */
@@ -324,10 +325,16 @@ textarea{min-height:120px;resize:vertical}
         <textarea id="fWish" name="wish" placeholder="ขอให้รักกันตลอดไป..."></textarea>
         <div class="gift">
           <h4>ร่วมแสดงความยินดี</h4>
-          <p>สแกน QR เพื่อร่วมยินดีกับบ่าวสาว ไม่บังคับ</p>
-          <img class="js-qr" width="900" height="1080" alt="QR พร้อมเพย์ นางสาวกริญญา ภูมิกระจาย">
-          <div class="row"><a class="btn soft js-qr-dl" download="QR-Karinya-Narakorn.jpg">บันทึก QR</a></div>
-          <label class="check"><input type="checkbox" name="gifted" value="yes"> ร่วมแสดงความยินดีแล้ว</label>
+          <p>เลือกฝั่งเพื่อแสดง QR (ไม่บังคับ)</p>
+          <div class="choices" role="radiogroup" aria-label="เลือกฝั่งที่ต้องการร่วมแสดงความยินดี">
+            <label class="choice"><input type="radio" name="side" value="bride"><span>ฝั่งเจ้าสาว</span></label>
+            <label class="choice"><input type="radio" name="side" value="groom"><span>ฝั่งเจ้าบ่าว</span></label>
+          </div>
+          <div class="reveal-box" id="qrBox">
+            <img class="js-qr" width="900" height="1080" alt="">
+            <div class="row"><a class="btn soft js-qr-dl">บันทึก QR</a></div>
+            <label class="check"><input type="checkbox" name="gifted" value="yes"> ร่วมแสดงความยินดีแล้ว</label>
+          </div>
         </div>
         <p class="err" id="err3"></p>
         <div class="nav"><button type="button" class="btn soft" data-back>ย้อนกลับ</button><button type="submit" class="btn" id="submitBtn">ส่งคำตอบ</button></div>
@@ -398,7 +405,10 @@ const CONFIG = {
     { src: 'images/design/g-sit.jpg',   focus: '50% 60%' },
   ],
 
-  gift: { qrImage: 'images/qr.jpg' },
+  gift: {
+    bride: { label: 'ฝั่งเจ้าสาว', name: 'กริญญา ภูมิกระจาย', qr: 'images/qr-bride.png' },
+    groom: { label: 'ฝั่งเจ้าบ่าว', name: 'นรากร กออำไพ',     qr: 'images/qr-groom.png' },
+  },
   music: 'music/there-is-romance.mp3',   // ไฟล์เพลง (ต้องคงเครดิตท้ายหน้าไว้ตามสัญญาอนุญาต CC BY 4.0)
 };
 /* ============================================================ */
@@ -463,8 +473,12 @@ function tick(){
 tick(); setInterval(tick, 1000);
 
 /* ---------- gift / QR ---------- */
-$('.js-qr').src = CONFIG.gift.qrImage;
-$('.js-qr-dl').href = CONFIG.gift.qrImage;
+function showQR(side){
+  const g = CONFIG.gift[side], img = $('.js-qr'), dl = $('.js-qr-dl');
+  img.src = g.qr; img.alt = `QR พร้อมเพย์ ${g.label} ${g.name}`;
+  dl.href = g.qr; dl.download = `QR-${side}.png`;
+  $('#qrBox').classList.add('show');
+}
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200); }
 
 /* ---------- music ---------- */
@@ -525,6 +539,7 @@ form.addEventListener('change', e => {
     if (val('attending') === 'yes') loadMaps($('#attendBox'));
     $('#err1').textContent = '';
   }
+  if (e.target.name === 'side') showQR(e.target.value);
   if (e.target.name === 'stay') {
     $('#stayBox').classList.toggle('show', val('stay') === 'yes');
     if (val('stay') === 'yes' && counts.stayPeople === 1) setCount('stayPeople', counts.guests);
@@ -573,7 +588,7 @@ form.addEventListener('submit', async e => {
     nights: stay ? $$('[name=nights]:checked', form).map(c => c.value).join(', ') : '',
     stayNote: stay ? form.stayNote.value.trim() : '',
     wish: form.wish.value.trim(),
-    gifted: form.gifted.checked ? 'ใช่' : '',
+    gifted: form.gifted.checked ? `ใช่ (${CONFIG.gift[val('side')].label})` : '',
   };
   const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = 'กำลังส่ง...';
   try {
