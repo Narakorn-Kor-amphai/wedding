@@ -155,10 +155,8 @@ textarea{min-height:120px;resize:vertical}
 .edit{display:block;margin:26px auto 0;padding:10px;color:var(--soft);font-size:16px;text-decoration:underline;text-underline-offset:4px}
 
 .music{position:fixed;right:14px;bottom:16px;z-index:70;width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2);display:none;place-items:center;color:var(--wine)}
-/* ตัวเล่นเพลงซ่อนไว้ โผล่เฉพาะเครื่องที่ต้องให้แขกกดเล่นเอง */
-.song{position:fixed;right:14px;bottom:74px;z-index:-1;width:260px;height:200px;border-radius:14px;overflow:hidden;opacity:0;pointer-events:none}
-.song.ask{z-index:70;opacity:1;pointer-events:auto;box-shadow:0 4px 24px rgba(0,0,0,.3)}
-.song iframe{display:block;width:100%;height:100%;border:0}
+.credit{padding:12px 76px 14px;text-align:center;font-size:12px;line-height:1.5;color:var(--soft)}
+.credit a{color:inherit}
 .cover:not(.opened)~.music{display:none}
 .music.show{display:grid}.music.playing svg{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:99px;font-size:16px;opacity:0;transition:opacity .3s;z-index:80;pointer-events:none}
@@ -203,7 +201,7 @@ textarea{min-height:120px;resize:vertical}
 </div>
 
 <button class="music" id="music" aria-label="เปิด/ปิดเพลง"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
-<div class="song" id="song" inert hidden><div id="yt"></div></div>
+<audio id="audio" loop preload="auto"></audio>
 <div class="toast" id="toast" role="status"></div>
 
 <main id="main" class="wrap">
@@ -364,6 +362,8 @@ textarea{min-height:120px;resize:vertical}
   </section>
 </div>
 
+<p class="credit">เพลง: <a href="https://incompetech.com/" target="_blank" rel="noopener">There is Romance</a> – Kevin MacLeod (incompetech.com)<br>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons: By Attribution 4.0</a></p>
+
 <script>
 /* ============ ตั้งค่าการ์ด: แก้ข้อมูลตรงนี้ได้เลย ============ */
 const CONFIG = {
@@ -399,7 +399,7 @@ const CONFIG = {
   ],
 
   gift: { qrImage: 'images/qr.jpg' },
-  song: 'CViaEbGKVqw',   // เพลงจาก YouTube (รหัสหลัง v=) ชีวิตคืออะไร? - THE TOYS, MV ทางการ; เว้นว่าง = ไม่มีเพลง
+  music: 'music/there-is-romance.mp3',   // ไฟล์เพลง (ต้องคงเครดิตท้ายหน้าไว้ตามสัญญาอนุญาต CC BY 4.0)
 };
 /* ============================================================ */
 
@@ -468,46 +468,18 @@ $('.js-qr-dl').href = CONFIG.gift.qrImage;
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200); }
 
 /* ---------- music ---------- */
-// เล่นผ่านตัวเล่น YouTube ที่อยู่ในการ์ด เริ่มเมื่อแขกแตะเปิดซอง
-const musicBtn = $('#music');
-let yt = null, ytReady = false, wantSong = false;
-const songPlaying = () => ytReady && [1, 3].includes(yt.getPlayerState());
-const askSong = on => { $('#song').classList.toggle('ask', on); $('#song').inert = !on; };
-function startSong(){
-  wantSong = true;
-  if (!ytReady) return;
-  yt.playVideo();
-  clearTimeout(startSong.t);
-  // บางเครื่อง (เช่น iPhone) ไม่ยอมให้เริ่มเพลงเอง
-  startSong.t = setTimeout(() => { if (wantSong && !songPlaying()) { wantSong = false; toast('แตะปุ่มโน้ตเพื่อเปิดเพลง'); } }, 4000);
-}
-function stopSong(){ wantSong = false; clearTimeout(startSong.t); if (ytReady) yt.pauseVideo(); }
-if (CONFIG.song) {
-  $('#song').hidden = false;
-  window.onYouTubeIframeAPIReady = () => {
-    yt = new YT.Player('yt', {
-      videoId: CONFIG.song, width: '100%', height: '100%',
-      playerVars: { playsinline: 1, rel: 0 },
-      events: {
-        onReady: () => { ytReady = true; musicBtn.classList.add('show'); if (wantSong) startSong(); },
-        onStateChange: e => {
-          musicBtn.classList.toggle('playing', e.data === 1);
-          if (e.data === 1) { askSong(false); wantSong = false; clearTimeout(startSong.t); }
-          if (e.data === 0) { yt.seekTo(0); yt.playVideo(); }
-        },
-        onError: () => { $('#song').hidden = true; musicBtn.classList.remove('show'); },
-      },
-    });
-  };
-  const api = document.createElement('script'); api.src = 'https://www.youtube.com/iframe_api'; document.head.append(api);
-}
-musicBtn.onclick = () => {
-  if (yt.getPlayerState() === 1) return stopSong();
-  if ($('#song').classList.contains('ask')) return askSong(false);
-  yt.playVideo();
-  // ถ้ายังไม่ดัง ให้ตัวเล่นโผล่มาให้กดเล่น แล้วซ่อนเองเมื่อเพลงเริ่ม
-  setTimeout(() => { if (yt.getPlayerState() !== 1 && yt.getPlayerState() !== 2) askSong(true); }, 2000);
-};
+const audio = $('#audio'), musicBtn = $('#music');
+if (CONFIG.music) { audio.src = CONFIG.music; musicBtn.classList.add('show'); }
+const startSong = () => audio.play().catch(() => toast('แตะปุ่มโน้ตเพื่อเปิดเพลง'));
+audio.onplay = () => musicBtn.classList.add('playing');
+audio.onpause = () => musicBtn.classList.remove('playing');
+musicBtn.onclick = () => { audio.paused ? startSong() : audio.pause(); };
+// สลับไปแอปอื่นให้หยุด กลับมาแล้วเล่นต่อ
+let resumeSong = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { resumeSong = !audio.paused; audio.pause(); }
+  else if (resumeSong) { resumeSong = false; audio.play().catch(() => {}); }
+});
 
 /* ---------- scroll reveal ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08, rootMargin: '0px 0px -10% 0px' });
@@ -522,7 +494,7 @@ function openCard(){
   const cover = $('#cover');
   if (cover.classList.contains('opened')) return;
   cover.classList.add('opened');
-  if (CONFIG.song) startSong();
+  if (CONFIG.music) startSong();
   setTimeout(() => {
     document.body.classList.remove('locked');
     $('#main').classList.add('show');
